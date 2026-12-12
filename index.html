@@ -1,209 +1,61 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AFFILUXSTORE | Shop Smart</title>
-  <meta name="description" content="Discover great products and deals at AFFILUXSTORE.">
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #222;
-    }
-    header {
-      background: #101c36;
-      color: white;
-      padding: 22px 15px;
-      text-align: center;
-    }
-    header h1 { margin: 0; color: #55c8ff; }
-    header p { margin-bottom: 0; }
-    nav {
-      background: #172b50;
-      padding: 13px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 10px;
-    }
-    .hero {
-      text-align: center;
-      padding: 55px 20px;
-      background: #dff3ff;
-    }
-    .hero h2 { font-size: 30px; }
-    .search {
-      display: flex;
-      max-width: 500px;
-      margin: 25px auto;
-      gap: 8px;
-    }
-    .search input {
-      flex: 1;
-      min-width: 0;
-      padding: 13px;
-      border: 1px solid #aaa;
-      border-radius: 6px;
-    }
-    button {
-      background: #087fc1;
-      color: white;
-      border: 0;
-      padding: 13px 18px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .products { padding: 30px 15px; text-align: center; }
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      max-width: 950px;
-      margin: 25px auto;
-    }
-    .product {
-      background: white;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px #ddd;
-    }
-    .product a {
-      display: inline-block;
-      background: #087fc1;
-      color: white;
-      padding: 10px 16px;
-      text-decoration: none;
-      border-radius: 5px;
-    }
-    footer {
-      background: #101c36;
-      color: white;
-      text-align: center;
-      padding: 25px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>AFFILUXSTORE</h1>
-    <p>Shop Smart. Discover More.</p>
-  </header>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#products">Products</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <section class="hero" id="home">
-    <h2>Welcome to AFFILUXSTORE</h2>
-    <p>Discover amazing products across different categories.</p>
-    <div class="search">
-      <input type="search" id="searchInput" placeholder="Search products...">
-      <button onclick="searchProducts()">Search</button>
-    </div>
-    <p id="searchMessage"></p>
-  </section>
-
-  <section class="products" id="products">
-    <h2>Explore Our Categories</h2>
-    <div class="product-grid">
-      <div class="product"><h3>Electronics</h3><p>Explore gadgets and accessories.</p></div>
-      <div class="product"><h3>Fashion</h3><p>Discover clothing and footwear.</p></div>
-      <div class="product"><h3>Home & Living</h3><p>Find useful home products.</p></div>
-      <div class="product"><h3>Beauty</h3><p>Explore beauty and personal care.</p></div>
-    </div>
-  </section>
-
-
-<section class="products" id="samsung">
-  <h2>Samsung Galaxy Smartphones</h2>
-  <p>Discover Samsung Galaxy smartphones and shop great deals on Jumia Nigeria.</p>
-
-  <h3>Samsung Galaxy S Series</h3>
-  <div class="product-grid">
-
-    <div class="product"><h3>Galaxy S8</h3><p>Samsung Galaxy S8</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S8+</h3><p>Samsung Galaxy S8 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S9</h3><p>Samsung Galaxy S9</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S9+</h3><p>Samsung Galaxy S9 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S10</h3><p>Samsung Galaxy S10</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S10+</h3><p>Samsung Galaxy S10 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S10e</h3><p>Samsung Galaxy S10e</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S20</h3><p>Samsung Galaxy S20</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S20+</h3><p>Samsung Galaxy S20 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S20 Ultra</h3><p>Samsung Galaxy S20 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S21</h3><p>Samsung Galaxy S21</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S21+</h3><p>Samsung Galaxy S21 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S21 Ultra</h3><p>Samsung Galaxy S21 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S22</h3><p>Samsung Galaxy S22</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S22+</h3><p>Samsung Galaxy S22 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S22 Ultra</h3><p>Samsung Galaxy S22 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S23</h3><p>Samsung Galaxy S23</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S23+</h3><p>Samsung Galaxy S23 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S23 Ultra</h3><p>Samsung Galaxy S23 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S24</h3><p>Samsung Galaxy S24</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S24+</h3><p>Samsung Galaxy S24 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S24 Ultra</h3><p>Samsung Galaxy S24 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S25</h3><p>Samsung Galaxy S25</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S25+</h3><p>Samsung Galaxy S25 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S25 Ultra</h3><p>Samsung Galaxy S25 Ultra</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S25 Edge</h3><p>Samsung Galaxy S25 Edge</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-
-    <div class="product"><h3>Galaxy S26</h3><p>Samsung Galaxy S26</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S26+</h3><p>Samsung Galaxy S26 Plus</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy S26 Ultra</h3><p>Samsung Galaxy S26 Ultra</p><a href="https://jmia.io/E7BstZH" target="_blank">Buy on Jumia</a></div>
-
-  </div>
-
-  <h3>Samsung Galaxy A Series</h3>
-  <div class="product-grid">
-    <div class="product"><h3>Galaxy A16</h3><p>Samsung Galaxy A16</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy A17</h3><p>Samsung Galaxy A17</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy A26</h3><p>Samsung Galaxy A26</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy A36</h3><p>Samsung Galaxy A36</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-    <div class="product"><h3>Galaxy A56</h3><p>Samsung Galaxy A56</p><a href="https://jmia.io/6w4KEBf" target="_blank">Buy on Jumia</a></div>
-  </div>
-</section>
-
-
-<div style="margin:30px auto; text-align:center;">
-  <h2>Shop on Jumia</h2>
-  <p>Discover amazing deals and products on Jumia.</p>
-  <a href="https://jmia.io/6w4KEBf"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display:inline-block;background:#f68b1e;color:white;padding:15px 25px;text-decoration:none;border-radius:8px;font-weight:bold;">
-     SHOP JUMIA NOW
-  </a>
-</div>
-
-  <footer id="contact">
-    <h3>Contact AFFILUXSTORE</h3>
-    <p>Email: Anthony.Aj3040@gmail.com</p>
-    <p>WhatsApp: 07047960619</p>
-    <p>&copy; 2026 AFFILUXSTORE</p>
-  </footer>
-
-  <script>
-    function searchProducts() {
-      const query = document.getElementById("searchInput").value.trim();
-      document.getElementById("searchMessage").textContent =
-        query ? "You searched for: " + query + ". Product listings will be added soon." :
-        "Please enter a product to search.";
-    }
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFFILUXSTORE — Shop Smart. Discover More.</title>
+<meta name="description" content="AFFILUXSTORE marketplace: Samsung phones on Jumia, digital books, electronics, fashion, home & living and beauty.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#14213d}
+header{background:#0b1f4d;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+.logo{font-size:28px;font-weight:900;letter-spacing:.5px} .logo span{color:#ff8a00}
+.tag{opacity:.9;font-size:13px;margin:2px 0 10px}
+.searchrow{display:flex;gap:8px} input{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px;min-width:0}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:700}
+.searchbtn,.buy{background:#ff8a00;color:#fff} .iconbtn{background:#fff;color:#0b1f4d;position:relative}
+.badge{background:#e63946;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;margin-left:4px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:#fff}
+.chip{background:#e8eefc;color:#0b1f4d;white-space:nowrap} .chip.active{background:#0b1f4d;color:#fff}
+.hero{margin:16px;background:linear-gradient(135deg,#0b1f4d,#1450b4);color:#fff;border-radius:18px;padding:22px}
+.hero h1{margin:0 0 8px;font-size:28px} .flash{margin:0 16px;background:#fff3e0;border:2px solid #ff8a00;border-radius:14px;padding:14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:16px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:7px}
+.emoji{font-size:54px;text-align:center;background:#eef3ff;border-radius:12px;padding:18px 0}
+.cat{font-size:11px;text-transform:uppercase;color:#ff8a00;font-weight:800} .name{font-weight:800;line-height:1.25}
+.desc{font-size:13px;color:#5a6b8c;flex:1} .price{font-weight:900;color:#0b1f4d} .buy{text-align:center;text-decoration:none;display:block;padding:11px;border-radius:10px}
+.row{display:flex;gap:8px} .small{flex:1;background:#e8eefc;color:#0b1f4d;padding:9px}
+footer{padding:24px 16px 40px;text-align:center;color:#5a6b8c;font-size:13px}
+dialog{border:0;border-radius:18px;max-width:92vw;width:460px;padding:20px} dialog::backdrop{background:rgba(0,0,0,.5)}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px;padding:12px}.emoji{font-size:42px}}
+</style></head><body>
+<header><div class="logo">AFFILUX<span>STORE</span></div><div class="tag">Shop Smart. Discover More.</div>
+<div class="searchrow"><input id="q" placeholder="Search phones, books, products..." oninput="render()">
+<button class="searchbtn" onclick="render()">Search</button>
+<button class="iconbtn" onclick="showList('wish')">♥<span class="badge" id="wishCount">0</span></button>
+<button class="iconbtn" onclick="showList('cart')">🛒<span class="badge" id="cartCount">0</span></button></div></header>
+<nav id="cats"></nav>
+<section class="hero"><h1>Welcome to AFFILUXSTORE</h1><p>Discover amazing products across Electronics, Fashion, Home &amp; Living, Beauty and Digital Books.</p></section>
+<div class="flash">⚡ Flash Sales — ends in <span id="timer">--:--:--</span> (Lagos time)</div>
+<main class="grid" id="grid"></main>
+<footer>AFFILUXSTORE by Anthony Olanusi • Digital books pay securely on Selar • Phones are affiliate deals on Jumia Nigeria — prices shown on Jumia.</footer>
+<dialog id="dlg"><h3 id="dlgTitle"></h3><div id="dlgBody"></div><p><button class="searchbtn" onclick="dlg.close()">Close</button></p></dialog>
+<script>
+const PRODUCTS=[{"name": "ILLUMINATION", "desc": "Homeowner's Electrical Safety Guide", "price": "$8.00", "cat": "Digital Books", "url": "https://selar.com/r0e396172d", "cta": "Buy Now on Selar", "emoji": "\u26a1"}, {"name": "Magical Colouring Book", "desc": "Fun colouring pages for kids", "price": "$4.00", "cat": "Digital Books", "url": "https://selar.com/3159n12zc4", "cta": "Buy Now on Selar", "emoji": "\ud83c\udfa8"}, {"name": "Funny Animals Kids Activity Book", "desc": "Ages 4-8 \u2022 mazes, counting & colouring", "price": "$4.00", "cat": "Digital Books", "url": "https://selar.com/6ybwmn9604", "cta": "Buy Now on Selar", "emoji": "\ud83d\udc35"}, {"name": "AI Command Codes \u2014 How to Use AI", "desc": "60 copy-and-paste prompts", "price": "$8.00", "cat": "Digital Books", "url": "https://selar.com/956ba0u7jk", "cta": "Buy Now on Selar", "emoji": "\ud83e\udd16"}, {"name": "50 Social Media Templates", "desc": "With Meta design details for vendors & creators", "price": "$8.00", "cat": "Digital Books", "url": "https://selar.com/vav0l07017", "cta": "Buy Now on Selar", "emoji": "\ud83d\udcf1"}, {"name": "The Whole Bible Story for Kids", "desc": "All 66 books, Genesis to Revelation", "price": "$8.00", "cat": "Digital Books", "url": "https://selar.com/n60kq29775", "cta": "Buy Now on Selar", "emoji": "\ud83d\udcd6"}, {"name": "Samsung Galaxy S8", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S8", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S8+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S8%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S9", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S9", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S9+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S9%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S10", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S10", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S10+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S10%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S10e", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S10e", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S20", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S20", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S20+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S20%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S20 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S20+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S21", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S21", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S21+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S21%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S21 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S21+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S22", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S22", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S22+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S22%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S22 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S22+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S23", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S23", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S23+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S23%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S23 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S23+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S24", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S24", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S24+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S24%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S24 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S24+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S25", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S25", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S25+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S25%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S25 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S25+Ultra", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S25 Edge", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S25+Edge", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S26", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S26", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S26+", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+S26%2B", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy S26 Ultra", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://jmia.io/E7BstZH", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy A16", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+A16", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy A17", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+A17", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy A26", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+A26", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy A36", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+A36", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}, {"name": "Samsung Galaxy A56", "desc": "Affiliate deal on Jumia Nigeria", "price": "See price on Jumia", "cat": "Electronics", "url": "https://www.jumia.com.ng/catalog/?q=Samsung+Galaxy+A56", "cta": "Buy on Jumia", "emoji": "\ud83d\udcf1"}];
+const CATS=["All","Electronics","Fashion","Home & Living","Beauty","Digital Books"];
+let cat="All";
+let cart=JSON.parse(localStorage.getItem('affilux_cart')||'[]');
+let wish=JSON.parse(localStorage.getItem('affilux_wish')||'[]');
+const grid=document.getElementById('grid'),cats=document.getElementById('cats'),dlg=document.getElementById('dlg');
+function save(){localStorage.setItem('affilux_cart',JSON.stringify(cart));localStorage.setItem('affilux_wish',JSON.stringify(wish));
+document.getElementById('cartCount').textContent=cart.length;document.getElementById('wishCount').textContent=wish.length;}
+function renderCats(){cats.innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'active':''}" onclick="cat='${c}';render()">${c}</button>`).join('');}
+function render(){renderCats();const q=document.getElementById('q').value.toLowerCase();
+let list=PRODUCTS.filter(p=>(cat==='All'||p.cat===cat)&&(p.name+' '+p.desc+' '+p.cat).toLowerCase().includes(q));
+if(!list.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center">No products here yet — try Electronics or Digital Books.</p>';return;}
+grid.innerHTML=list.map(p=>{const i=PRODUCTS.indexOf(p);return `<article class="card"><div class="emoji">${p.emoji}</div><div class="cat">${p.cat}</div><div class="name">${p.name}</div><div class="desc">${p.desc}</div><div class="price">${p.price}</div><a class="buy" href="${p.url}" target="_blank" rel="noopener">${p.cta}</a><div class="row"><button class="small" onclick="add('cart',${i})">Add to Cart</button><button class="small" onclick="add('wish',${i})">♥ Wishlist</button></div></article>`}).join('');save();}
+function add(kind,i){let a=kind==='cart'?cart:wish;if(!a.includes(i))a.push(i);save();alert(PRODUCTS[i].name+' added to '+(kind==='cart'?'cart':'wishlist'));}
+function showList(kind){let a=kind==='cart'?cart:wish;document.getElementById('dlgTitle').textContent=kind==='cart'?'Your Cart':'Your Wishlist';
+document.getElementById('dlgBody').innerHTML=a.length?a.map(i=>`<p><b>${PRODUCTS[i].name}</b> — ${PRODUCTS[i].price}<br><a href="${PRODUCTS[i].url}" target="_blank" rel="noopener">${PRODUCTS[i].cta}</a> <button onclick="removeItem('${kind}',${i})">Remove</button></p>`).join(''):'<p>Nothing here yet.</p>';dlg.showModal();}
+function removeItem(kind,i){if(kind==='cart')cart=cart.filter(x=>x!==i);else wish=wish.filter(x=>x!==i);save();showList(kind);}
+function tick(){let now=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Lagos'}));let end=new Date(now);end.setHours(24,0,0,0);let s=Math.floor((end-now)/1000);
+let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(s%60).padStart(2,'0');
+document.getElementById('timer').textContent=h+':'+m+':'+sec;}
+setInterval(tick,1000);tick();render();
+</script></body></html>
