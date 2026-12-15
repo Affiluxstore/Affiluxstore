@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AFFILUXSTORE — Shop Smart. Discover More.</title><meta name="description" content="AFFILUXSTORE Nigeria: Samsung phones, gadgets, fashion, home, beauty and digital books by Anthony Olanusi. Shop smart, discover more."><meta property="og:title" content="AFFILUXSTORE — Shop Smart. Discover More."><meta property="og:description" content="Phones, gadgets and 9 digital books from $4. Secure checkout on Selar and Jumia."><meta property="og:type" content="website"><meta property="og:url" content="https://affiluxstore.pages.dev">
+<title>AFFILUXSTORE — Shop Smart. Discover More.</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1f4d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AFFILUXSTORE"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><meta name="description" content="AFFILUXSTORE Nigeria: Samsung phones, gadgets, fashion, home, beauty and digital books by Anthony Olanusi. Shop smart, discover more."><meta property="og:title" content="AFFILUXSTORE — Shop Smart. Discover More."><meta property="og:description" content="Phones, gadgets and 10 digital books from $4. Secure checkout on Selar and Jumia."><meta property="og:type" content="website"><meta property="og:url" content="https://affiluxstore.pages.dev">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#f1f1f2;color:#282828;padding-bottom:64px}
 a{color:inherit;text-decoration:none}button{cursor:pointer;border:0}
@@ -96,4 +96,17 @@ $('tiles').innerHTML=CATS.map(([n,img])=>`<a class="tile" href="#" onclick="setC
 const BIMGS=["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1567581935884-3349723552ca?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&auto=format&fit=crop", "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&q=80&auto=format&fit=crop"];$('brands').innerHTML=BRANDS.map((b,i)=>`<a class="brand" target="_blank" rel="noopener" href="https://www.jumia.com.ng/catalog/?q=${encodeURIComponent(b)}"><img loading="lazy" alt="${b} products" src="${BIMGS[i%BIMGS.length]}">${b}<br><small>Official Store →</small></a>`).join('');
 function tick(){const n=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Lagos'})),end=new Date(n);end.setHours(23,59,59,999);let s=Math.max(0,(end-n)/1000|0);$('count').textContent='Ends in '+[s/3600,s/60%60,s%60].map(v=>String(v|0).padStart(2,'0')).join(':')+' (Lagos)'}tick();setInterval(tick,1000);
 render();
-</script></body></html>
+</script>
+<div id="installBar" hidden style="position:fixed;left:12px;right:12px;bottom:76px;z-index:999;background:#0b1f4d;color:#fff;border-radius:14px;padding:14px;box-shadow:0 8px 30px #0006;font-family:system-ui,Arial,sans-serif">
+<b>Install AFFILUXSTORE app</b><div style="font-size:13px;margin:4px 0 10px">Free. Shop faster from your home screen.</div>
+<button id="installBtn" style="background:#f68b1e;color:#fff;font-weight:900;border:0;border-radius:8px;padding:11px 18px">Install App</button>
+<button id="installClose" style="background:transparent;color:#fff;border:1px solid #fff8;border-radius:8px;padding:10px 14px;margin-left:8px">Later</button></div>
+<script>
+(function(){let deferred=null;const bar=document.getElementById('installBar');
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!localStorage.affiInstallLater)bar.hidden=false;});
+document.getElementById('installBtn').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;bar.hidden=true;};
+document.getElementById('installClose').onclick=()=>{localStorage.affiInstallLater='1';bar.hidden=true;};
+window.addEventListener('appinstalled',()=>{bar.hidden=true;});})();
+</script>
+</body></html>
