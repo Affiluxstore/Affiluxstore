@@ -7,10 +7,10 @@ Installable phone app version of https://affiluxstore.pages.dev — free, no Pla
 - manifest.webmanifest
 - sw.js
 - offline.html
-- icons/icon-192.png
-- icons/icon-512.png
-- icons/icon-maskable-512.png
-- icons/apple-touch-icon.png
+- icons/icon-192.svg
+- icons/icon-512.svg
+- icons/icon-maskable-512.svg
+- icons/apple-touch-icon.svg
 
 After commit, Cloudflare Pages rebuilds automatically. Do not merge a draft PR until Aj verifies links.
 
