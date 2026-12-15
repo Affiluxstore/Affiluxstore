@@ -66,6 +66,20 @@ footer{background:#0b1f4d;color:#dbeafe;margin-top:22px}.fgrid{max-width:1240px;
 @media(max-width:720px){body{padding-bottom:66px}.hrow{flex-wrap:wrap}.logo{font-size:22px}.search{order:3;flex-basis:100%}.hicons{margin-left:auto}.hicons .lbl{display:none}
 .grid{grid-template-columns:repeat(2,1fr);gap:9px;padding:10px}.card img{height:145px}.layout{grid-template-columns:1fr}.filters{position:static}.detail{grid-template-columns:1fr}
 .stores{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.bottomnav{display:block}.banner{min-height:250px;padding:22px}.cartrow{grid-template-columns:68px 1fr}.cartrow img{width:68px;height:68px}.cartrow .right{grid-column:2}}
+.adboard{position:relative;border-radius:14px;overflow:hidden;min-height:320px;color:#fff;background:#0b1f4d;box-shadow:0 12px 30px #10204033}
+.adslide{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr .85fr;gap:10px;padding:28px;opacity:0;pointer-events:none;transform:translateX(24px);transition:.55s}
+.adslide.on{opacity:1;pointer-events:auto;transform:none;position:relative}
+.adslide:nth-child(3n+1){background:linear-gradient(115deg,#0b1f4d,#075985 60%,#0f766e)}
+.adslide:nth-child(3n+2){background:linear-gradient(115deg,#3b0764,#9d174d 60%,#f2760a)}
+.adslide:nth-child(3n){background:linear-gradient(115deg,#052e16,#0f766e 60%,#0369a1)}
+.adcopy{align-self:center;min-width:0}.adcopy h1{font-size:clamp(25px,4vw,44px);line-height:1.05;margin:8px 0}
+.adprice{font-size:30px;font-weight:950;color:#ffd166}.adimg{align-self:center;justify-self:center;max-height:280px;width:100%;object-fit:contain;border-radius:12px;filter:drop-shadow(0 16px 24px #0007)}
+.adimg.photo{object-fit:cover;height:270px}
+.addots{position:absolute;left:0;right:0;bottom:12px;display:flex;gap:7px;justify-content:center;z-index:3}
+.addots button{width:10px;height:10px;border-radius:99px;background:#ffffff88;padding:0}.addots button.on{width:28px;background:#f2760a}
+.adnav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;background:#ffffffdd;color:#0b1f4d;font-size:22px;font-weight:900}
+.adprev{left:8px}.adnext{right:8px}.adpause{position:absolute;right:12px;top:12px;z-index:3;background:#0008;color:#fff;border-radius:99px;padding:7px 11px;font-weight:800}
+@media(max-width:720px){.adboard{min-height:390px}.adslide{grid-template-columns:1fr;padding:20px 18px 42px;text-align:left}.adimg{max-height:175px}.adimg.photo{height:175px}.adcopy h1{font-size:27px}.adprice{font-size:25px}.adnav{display:none}}
 </style></head><body>
 <div class="promo">🔥 Flash Sales daily • Digital books from <b>$4</b> • Secure checkout on Selar &amp; Jumia</div>
 <header><div class="hrow">
@@ -125,10 +139,29 @@ return`<div class="roomhead"><div class="crumb"><a href="#/home">Home</a> › ${
 <select onchange="state.sort=this.value;render()"><option value="featured">Sort: Featured</option><option value="low" ${state.sort==="low"?"selected":""}>Price: Low to High</option><option value="high" ${state.sort==="high"?"selected":""}>Price: High to Low</option><option value="name" ${state.sort==="name"?"selected":""}>Name A–Z</option></select></div>
 ${shown.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(165px,1fr))">${shown.map(p=>card(p,room==="flash")).join("")}</div>`:`<div class="empty"><div class="ic">🔍</div><h2>No products found</h2><p>Try another search or clear filters.</p><button class="cta" onclick="state={q:'',sort:'featured',max:'',seller:''};render()">Clear Filters</button></div>`}
 </section></div>`}
+
+let adIdx=0,adTimer=null,adPaused=false;
+function adSlides(){let b=P.filter(p=>p.room==="books");let ph=P.filter(p=>p.room==="phones").slice(0,3);let g=P.filter(p=>p.room==="gadgets").slice(0,3);let out=[];b.forEach((p,i)=>{out.push(p);if(i===2&&ph[0])out.push(ph[0]);if(i===5&&g[0])out.push(g[0]);if(i===7&&ph[1])out.push(ph[1]);if(i===9){if(g[1])out.push(g[1]);if(ph[2])out.push(ph[2]);if(g[2])out.push(g[2])}});return out}
+function adboard(){let items=adSlides();return`<div class="adboard" id="adboard" aria-label="AFFILUXSTORE advertisements">${items.map((p,i)=>`<article class="adslide ${i===0?"on":""}">
+<div class="adcopy"><div class="kicker">${p.room==="books"?"📚 Digital Book • Instant Download":p.room==="phones"?"📱 Samsung Phone • Jumia":"🎧 Gadget • Jumia"}</div>
+<h1>${esc(p.name)}</h1><div class="adprice">${esc(p.price)}</div><p>${p.room==="books"?"By Anthony Olanusi • PDF + EPUB • Pay securely on Selar":"See current price, delivery and seller on Jumia"}</p>
+<a class="cta" target="_blank" rel="noopener" href="${esc(p.url)}">🛒 Shop Now</a><a class="cta alt" href="#/product/${p.id}">View Product</a></div>
+<img class="adimg ${p.room==="books"?"":"photo"}" src="${esc(p.img)}" alt="${esc(p.name)}"></article>`).join("")}
+<button class="adpause" onclick="toggleAdPause()" aria-label="Pause advertisements">⏸ Pause</button>
+<button class="adnav adprev" onclick="moveAd(-1)" aria-label="Previous advertisement">‹</button><button class="adnav adnext" onclick="moveAd(1)" aria-label="Next advertisement">›</button>
+<div class="addots">${items.map((_,i)=>`<button class="${i===0?"on":""}" onclick="showAd(${i})" aria-label="Advertisement ${i+1}"></button>`).join("")}</div></div>`}
+function showAd(i){let slides=document.querySelectorAll(".adslide"),dots=document.querySelectorAll(".addots button");if(!slides.length)return;adIdx=(i+slides.length)%slides.length;slides.forEach((x,j)=>x.classList.toggle("on",j===adIdx));dots.forEach((x,j)=>x.classList.toggle("on",j===adIdx))}
+function moveAd(d){showAd(adIdx+d);restartAds()}
+function toggleAdPause(){adPaused=!adPaused;let b=document.querySelector(".adpause");if(b)b.textContent=adPaused?"▶ Play":"⏸ Pause";restartAds()}
+function restartAds(){clearInterval(adTimer);if(adPaused||route().room!=="home")return;adTimer=setInterval(()=>{if(document.hidden)return;showAd(adIdx+1)},4000)}
+function initAds(){adIdx=0;adPaused=false;restartAds();let el=document.getElementById("adboard");if(!el)return;let x=null;
+el.addEventListener("touchstart",e=>x=e.touches[0].clientX,{passive:true});
+el.addEventListener("touchend",e=>{if(x===null)return;let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)moveAd(d<0?1:-1);x=null},{passive:true});
+el.addEventListener("mouseenter",()=>clearInterval(adTimer));el.addEventListener("mouseleave",restartAds)}
+
 function home(){let books=P.filter(p=>p.room==="books"),phones=P.filter(p=>p.room==="phones"),gad=P.filter(p=>p.room==="gadgets");
 return`<div class="hero"><aside class="panel sidecats">${ROOMS.slice(1).map(x=>`<a href="#/${x[0]}"><span>${x[1]} ${x[2]}</span><span>›</span></a>`).join("")}</aside>
-<div class="banner"><div class="kicker">AFFILUXSTORE Official</div><h1>Books, Samsung phones &amp; gadgets in one store.</h1><p>10 digital books by Anthony Olanusi with instant download, plus phones and gadgets with secure Jumia checkout.</p>
-<a class="cta" href="#/books">Shop Books from $4</a><a class="cta alt" href="#/flash">⚡ Flash Sales</a></div>
+${adboard(books,phones,gad)}
 <aside class="panel sidebox"><h3>Welcome 👋</h3><a href="#/cart">🛒 <b>Your Cart</b><br>Review items before checkout</a><a href="#/wishlist">♡ <b>Wishlist</b><br>Saved products</a><a href="https://wa.me/2347047960619" target="_blank" rel="noopener">💬 <b>WhatsApp Help</b><br>07047960619</a><a href="#/help">🛡️ <b>Safe Shopping</b><br>Selar &amp; Jumia checkout</a></aside></div>
 <div class="tiles">${[["flash","⚡","Flash Sales"],["books","📚","Books"],["phones","📱","Phones"],["gadgets","🎧","Gadgets"],["stores","🏬","Official Stores"],["cart","🛒","Cart"],["wishlist","♡","Wishlist"],["help","❓","Help"]].map(x=>`<a class="tile" href="#/${x[0]}"><span class="ic">${x[1]}</span>${x[2]}</a>`).join("")}</div>
 ${section("⚡ Flash Sales",books.slice(0,6),"#/flash",true)}
@@ -194,7 +227,7 @@ else if(room==="stores")html=stores();else if(room==="cart")html=cartRoom();else
 else if(room==="help")html=help();else if(room==="product")html=detail(+arg);
 else if(room==="search"){state.q=arg;html=listing(room,"🔍 Search Results","Results for: "+esc(arg),P)}
 else html=home();
-$("#app").innerHTML=html;if(!keepFocus)window.scrollTo({top:0});startCountdown()}
+$("#app").innerHTML=html;if(!keepFocus)window.scrollTo({top:0});startCountdown();initAds()}
 function startCountdown(){let el=document.getElementById("countdown");if(!el)return;function tick(){let now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let d=Math.max(0,end-now);
 let h=String(Math.floor(d/3.6e6)).padStart(2,"0"),m=String(Math.floor(d%3.6e6/6e4)).padStart(2,"0"),s=String(Math.floor(d%6e4/1e3)).padStart(2,"0");
 if(document.body.contains(el))el.textContent=`Ends in ${h}:${m}:${s}`}tick();setInterval(tick,1000)}
