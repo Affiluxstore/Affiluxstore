@@ -474,7 +474,7 @@ ${news.length?`<table class="be-table"><tr><th>Name</th><th>Email</th><th>Ref</t
 ${revs.length?revs.map((r,i)=>`<div class="be-review"><span class="be-stars">${"★".repeat(r.rating)}</span> <b>${esc(r.name)}</b> on ${esc(P[r.pid]?P[r.pid].name:"product")} <span class="be-small">${new Date(r.t).toLocaleDateString()}</span><p>${esc(r.text)}</p><button class="remove" onclick="deleteReview(${i})">Delete review</button></div>`).join(""):"<p class=be-small>No reviews on this device yet.</p>"}</div>
 <div class="be-card" style="margin-top:14px"><h3>🧾 Order enquiries (not paid orders)</h3>
 ${enq.length?`<table class="be-table"><tr><th>Product</th><th>Buyer</th><th>Email</th><th>Ref/Promo</th><th>Date</th></tr>${enq.map(x=>`<tr><td>${esc(x.product)} (${esc(x.price)})</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc([x.ref,x.promo].filter(Boolean).join(" / ")||"-")}</td><td>${new Date(x.t).toLocaleDateString()}</td></tr>`).join("")}</table>`:"<p class=be-small>No order enquiries on this device yet.</p>"}</div>
-<div class="be-card" style="margin-top:14px"><h3>🔔 Zoomer store alerts (server)</h3><p class="be-small">Customer visits, product/Buy clicks, Zoomer questions, problem reports and page errors are stored server-side in Cloudflare KV via <b>/api/store-events</b>. Questions, problems and errors are flagged <b>immediate</b> for Aj\u2019s scheduled check to alert Anthony; visits/clicks are daily summary counts. Customer messages are <b>not shown here and never listed publicly</b> (GET /api/store-events returns 405) — they are read only in the Cloudflare dashboard/API with your own account. This store does not send SMS/email/WhatsApp by itself; the alert arrives when Aj checks the new immediate events.</p></div>
+<div class="be-card" style="margin-top:14px"><h3>🔔 Zoomer store alerts (server)</h3><p class="be-small">Customer visits, product/Buy clicks, Zoomer questions, problem reports and page errors are stored server-side in Cloudflare KV via <b>/api/store-events</b>. Questions, problems and errors are flagged <b>immediate</b> for Aj\u2019s scheduled check to alert Anthony; visits/clicks are daily summary counts. Customer messages are <b>not shown here and never listed publicly</b> (GET /api/store-events returns 405) — they are read only in the Cloudflare dashboard/API with your own account. This store does not send SMS/email/WhatsApp by itself; the alert arrives when Aj checks the new immediate events. Weak points (searches with no result, Zoomer fallback answers) are logged as <b>evt:weakpoint:*</b> for Aj to summarise and propose safe upgrades — live merges or spending still need Anthony\u2019s approval; Zoomer does not deploy code by itself.</p></div>
 </section>`}
 let nlFormEl=document.getElementById("nlForm");if(nlFormEl)nlFormEl.addEventListener("submit",submitNewsletter);
 
@@ -498,6 +498,19 @@ async function sendStoreEvent(type,extra){
 }
 window.__affiluxSendStoreEvent=sendStoreEvent;
 window.__affiluxCurrentProduct=currentProductName;
+/* Weak-point log: searches that find nothing (for Aj review, not alerts). */
+function alertSearchCheck(){try{
+  let r=route();if(r.room!=="search")return;
+  let q=(r.arg||"").trim();if(q.length<2)return;
+  let hits=P.filter(p=>(p.name+" "+p.cat+" "+p.seller+" "+(p.desc||"")+" "+(p.tag||"")).toLowerCase().includes(q.toLowerCase()));
+  if(hits.length)return;
+  let key="affilux_alert_noresult_"+q.toLowerCase().slice(0,80);
+  if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");
+  sendStoreEvent("search_no_result",{message:q.slice(0,120)});
+}catch(e){}}
+addEventListener("hashchange",()=>setTimeout(alertSearchCheck,0));
+setTimeout(alertSearchCheck,0);
+
 /* One visit event per browser session (not per page), never from #/admin. */
 (function alertVisit(){try{
   if(route().room==="admin")return;
@@ -710,10 +723,25 @@ form.addEventListener("submit",function(e){
       chips=document.getElementById("zoomerChips"),msgs=document.getElementById("zoomerMsgs");
   if(!form||!input||!window.__affiluxSendStoreEvent)return;
   function note(text){if(!msgs)return;var d=document.createElement("div");d.className="zmsg bot";d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+  var lastQuestion="";
   form.addEventListener("submit",function(){
     var v=input.value.trim();if(v.length<3)return;
+    lastQuestion=v;
     window.__affiluxSendStoreEvent("zoomer_enquiry",{product:window.__affiluxCurrentProduct(),message:v.slice(0,1000)});
   });
+  /* Weak-point log: Zoomer fallback / no-match answers, for Aj review.
+     Aj summarises these and proposes upgrades; live merges/spending
+     still need Anthony approval. No autonomous code deployment. */
+  if(msgs&&window.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){m.addedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.classList&&n.classList.contains("bot")&&
+           n.textContent.indexOf("I want to help with that")===0&&lastQuestion){
+          window.__affiluxSendStoreEvent("zoomer_fallback",{product:window.__affiluxCurrentProduct(),message:lastQuestion.slice(0,1000)});
+          lastQuestion="";
+        }})});
+    }).observe(msgs,{childList:true});
+  }
   if(chips){
     var b=document.createElement("button");b.type="button";b.id="zoomerReportProblem";
     b.textContent="⚠ Report a problem";

@@ -11,6 +11,10 @@
 //                                        -> alert Anthony straight away
 //   evt:summary:<ISO timestamp>:<id>    visit | product_click | buy_click
 //                                        -> summarise as counts, do not alert per event
+//   evt:weakpoint:<ISO timestamp>:<id>  search_no_result | zoomer_fallback
+//                                        -> Zoomer self-improvement log: Aj
+//                                           summarises weak points for review;
+//                                           upgrades still need Anthony approval
 //   count:<YYYY-MM-DD>:<type>           daily counter (best-effort, KV is
 //                                        eventually consistent) for summaries
 //   rl:<hash>:<window>                  rate-limit buckets (hashed, short TTL)
@@ -27,6 +31,8 @@ const TYPES = {
   product_click: "summary",
   buy_click: "summary",
   zoomer_enquiry: "immediate",
+  search_no_result: "weakpoint",
+  zoomer_fallback: "weakpoint",
   problem_report: "immediate",
   client_error: "immediate",
 };
@@ -38,6 +44,8 @@ const LIMITS = {
   zoomer_enquiry: [5, 600],
   problem_report: [5, 600],
   client_error: [5, 600],
+  search_no_result: [20, 600],
+  zoomer_fallback: [10, 600],
 };
 const EVENT_TTL = 90 * 24 * 3600; // keep events 90 days
 const COUNT_TTL = 180 * 24 * 3600; // keep daily counters 180 days
@@ -91,7 +99,7 @@ export async function onRequestPost({ request, env }) {
   if (!priority) return json({ ok: false, error: "Unknown event type." }, 422);
 
   const message = clean(data.message, 1000);
-  if ((type === "zoomer_enquiry" || type === "problem_report") && message.length < 3) {
+  if ((type === "zoomer_enquiry" || type === "problem_report" || type === "zoomer_fallback") && message.length < 3) {
     return json({ ok: false, error: "Please write a short message first." }, 422);
   }
   const product = clean(data.product, 160);

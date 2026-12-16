@@ -62,3 +62,17 @@ own Cloudflare access, either:
   fetch each new key's value, and keep a watermark of the last timestamp
   already reported so nothing is alerted twice.
 Events expire after 90 days; daily counters after 180 days.
+
+### Zoomer self-improvement loop (weak-point log)
+- `search_no_result` (search term that found nothing) and
+  `zoomer_fallback` (typed Zoomer question Zoomer could not match) are
+  stored as `evt:weakpoint:<ISO timestamp>:<id>`, plus daily `count:*`
+  counters. Together with `product_click`, `zoomer_enquiry` and
+  `problem_report` events, Aj's review summarises the weak points:
+  top no-result search terms, unanswered Zoomer questions, products
+  people click but do not buy, and recurring problems.
+- Aj then proposes/applies safe upgrades (better Zoomer answers,
+  synonyms, product clarity) through the normal branch/PR route.
+  Live merges and any spending still need Anthony's approval unless he
+  pre-approves a specific upgrade. Zoomer does NOT deploy code
+  autonomously, and no upgrade is claimed live without verification.
