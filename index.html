@@ -344,7 +344,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    To go server-side later: set NEWSLETTER_ENDPOINT to a form endpoint
    (e.g. Formspree / Cloudflare Worker) and CF_ANALYTICS_TOKEN to the
    Cloudflare Web Analytics token. Direct checkout still needs Paystack. */
-const NEWSLETTER_ENDPOINT=""; /* e.g. "https://formspree.io/f/xxxx" */
+const NEWSLETTER_ENDPOINT="/api/newsletter"; /* Cloudflare Pages Function + KV; see SERVER-SETUP.md */
 const CF_ANALYTICS_TOKEN=""; /* Cloudflare Web Analytics token; empty = disabled */
 const PROMO_CODES={AFFILUX10:10,WELCOME5:5};
 const BE={events:"affilux_events",news:"affilux_newsletter",reviews:"affilux_reviews",enq:"affilux_enquiries",ref:"affilux_ref",promo:"affilux_promo"};
@@ -392,9 +392,9 @@ window.open("https://wa.me/2347047960619?text="+encodeURIComponent(msg),"_blank"
 async function submitNewsletter(e){e.preventDefault();let name=document.getElementById("nlName").value.trim(),email=document.getElementById("nlEmail").value.trim();let m=document.getElementById("nlMsg");
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.className="be-msg err";m.textContent="❌ Please enter a valid email address.";return false}
 let entry={name:name,email:email,ref:beGet(BE.ref,""),t:Date.now()};
-if(NEWSLETTER_ENDPOINT){try{let r=await fetch(NEWSLETTER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(entry)});if(!r.ok)throw new Error(r.status)}catch(err){m.className="be-msg err";m.textContent="❌ Signup could not be sent. Please try again later.";return false}}
+let serverStored=false;if(NEWSLETTER_ENDPOINT){try{let r=await fetch(NEWSLETTER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(entry)});if(r.ok){let j=await r.json().catch(()=>({}));serverStored=!!j.stored}}catch(err){}}
 let all=beGet(BE.news,[]);if(!all.some(x=>x.email.toLowerCase()===email.toLowerCase()))all.unshift(entry);beSet(BE.news,all.slice(0,500));track("newsletter_signup",{});
-m.className="be-msg ok";m.textContent=NEWSLETTER_ENDPOINT?"✅ Welcome aboard! You are subscribed.":"✅ Welcome aboard! Your signup is saved on this device and will sync when the newsletter server is connected.";
+m.className="be-msg ok";m.textContent=serverStored?"✅ Welcome aboard! You are subscribed.":"✅ Welcome aboard! Your signup is saved on this device and will sync when the newsletter server is connected.";
 e.target.reset();return false}
 function exportSignups(){let all=beGet(BE.news,[]);let csv="name,email,ref,date\n"+all.map(x=>[x.name,x.email,x.ref,new Date(x.t).toISOString()].map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(",")).join("\n");
 let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="affiluxstore-newsletter-signups.csv";a.click();URL.revokeObjectURL(a.href)}
