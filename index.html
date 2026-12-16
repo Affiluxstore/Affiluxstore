@@ -564,8 +564,17 @@ render();
 .zprod a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;padding:9px 10px;border-radius:10px}
 .zprod a.buy{background:#f97316;color:#fff}
 .zprod a.view{background:#eef2ff;color:#0b1f4d}
+.zquick{display:flex;gap:7px;flex-wrap:wrap;align-self:flex-start;max-width:94%}
+.zquick button{border:1px solid #7c3aed;background:#f5f3ff;color:#4338ca;font:800 13px system-ui,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer}
+.zquick button:hover{background:#ede9fe}
+.zlead{background:#fff;border:1px solid #dbe4f5;border-radius:14px;padding:11px 13px;align-self:flex-start;width:min(94%,330px)}
+.zlead label{display:block;font-weight:800;font-size:13.5px;margin-bottom:8px}
+.zlead .zrow{display:flex;gap:7px}
+.zlead input{flex:1;min-width:0;border:1.5px solid #c7d6f2;border-radius:10px;padding:10px;font-size:14px}
+.zlead button{border:0;background:#0b1f4d;color:#fff;font-weight:900;padding:10px 13px;border-radius:10px;cursor:pointer}
+.zprod .zdisc{font-size:12.5px;color:#7c3aed;font-weight:800;margin:-4px 0 9px}
 .zwa{align-self:flex-start;background:#128c4b;color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px}
-.zchips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 4px;background:#f5f8ff}
+.zchips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 4px;background:#f5f8ff;max-height:92px;overflow-y:auto}
 .zchips button{border:1px solid #c7d6f2;background:#fff;color:#0b1f4d;font:700 13px system-ui,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer}
 .zchips button:hover{background:#eef2ff}
 #zoomerForm{display:flex;gap:8px;padding:10px 12px 12px;background:#f5f8ff}
@@ -579,7 +588,7 @@ render();
 <button id="zoomerBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="zoomerPanel"><span class="zface" aria-hidden="true">🤖</span> Ask Zoomer</button>
 <section id="zoomerPanel" role="dialog" aria-modal="false" aria-labelledby="zoomerTitle" aria-describedby="zoomerSub">
   <div class="zhead"><span class="zface" aria-hidden="true">🤖</span>
-    <div><h2 id="zoomerTitle">Zoomer</h2><p id="zoomerSub">Your AFFILUXSTORE assistant • instant answers</p></div>
+    <div><h2 id="zoomerTitle">Zoomer</h2><p id="zoomerSub">Sales helper • discounts • support • instant answers</p></div>
     <button id="zoomerClose" type="button" aria-label="Close Zoomer chat">✕</button>
   </div>
   <div id="zoomerMsgs" aria-live="polite" aria-label="Chat with Zoomer"></div>
@@ -588,7 +597,7 @@ render();
     <input id="zoomerInput" type="text" autocomplete="off" maxlength="300" placeholder="Ask Zoomer… e.g. fashion templates">
     <button type="submit">Send</button>
   </form>
-  <div class="znote">Zoomer answers instantly from the store catalogue. Questions you type and problem reports are also passed to Anthony so he can help you. For urgent help, Anthony is on WhatsApp.</div>
+  <div class="znote">Zoomer answers on your device from the store catalogue. Questions and problem reports are passed to Anthony; your email is used only if you join updates. For urgent help, Anthony is on WhatsApp.</div>
 </section>
 <script>
 (function(){
@@ -607,24 +616,177 @@ function addProduct(p,note){
   if(!p)return;
   var d=document.createElement("div");d.className="zprod";
   var isSelar=/selar\.com/.test(p.url||"");
+  if(isSelar&&p.num){lastPick=p;scheduleCloser()}
   d.innerHTML="<b>"+escZ(p.name)+"</b><div class='zp'>"+escZ(p.price)+(note?" • "+escZ(note):"")+"</div>"+
+   (isSelar&&p.num&&(!note||note.indexOf("AFFILUX10")<0)?"<div class='zdisc'>AFFILUX10 on Selar → "+money(discPrice(p))+"</div>":"")+
    "<div class='zrow'><a class='view' href='#/product/"+p.id+"'>View details</a>"+
    "<a class='buy' target='_blank' rel='noopener' href='"+escZ(p.url)+"'>"+(isSelar?"Buy on Selar":"Buy on Jumia")+"</a></div>";
-  d.querySelector(".view").addEventListener("click",function(){toggle(false)});
+  d.querySelector(".view").addEventListener("click",function(){toggle(false,true)});
+  var buyLink=d.querySelector(".buy");
+  if(buyLink)buyLink.addEventListener("click",function(){buyClicked=true});
   msgs.appendChild(d);scrollDown();
 }
-function addWhatsApp(label){
+var flow=null,lastPick=null,buyClicked=false,closerShown=false,closerTimer=null;
+function books(){return catalogue().filter(function(p){return p.room==="books"&&/selar\.com/.test(p.url||"")})}
+function money(n){return "$"+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"")}
+function discPrice(p){return p&&p.num?p.num*0.9:null}
+function addWhatsApp(label,msg){
   var a=document.createElement("a");a.className="zwa";a.target="_blank";a.rel="noopener";
-  a.href=WA+"?text="+encodeURIComponent("Hello Anthony, I need help on AFFILUXSTORE");
+  a.href=WA+"?text="+encodeURIComponent(msg||"Hello Anthony, I need help on AFFILUXSTORE");
   a.textContent=label||"💬 Chat with Anthony on WhatsApp";
   msgs.appendChild(a);scrollDown();
 }
+function addQuick(options){
+  var d=document.createElement("div");d.className="zquick";
+  options.forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.textContent=o[0];
+    b.addEventListener("click",function(){addMsg(o[0],"me");setTimeout(o[1],150)});
+    d.appendChild(b);
+  });
+  msgs.appendChild(d);scrollDown();
+}
+function copyCode(){
+  function done(){addMsg("✅ Code AFFILUX10 copied. Paste it at Selar checkout before you pay — 10% off, Selar only.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText("AFFILUX10").then(done,function(){addMsg("Your code is AFFILUX10 — type it at Selar checkout for 10% off (Selar only).")});
+  }else{addMsg("Your code is AFFILUX10 — type it at Selar checkout for 10% off (Selar only).")}
+}
+function bundlePair(p){
+  if(!p)return null;
+  var n=p.name.toLowerCase(),frag=null;
+  if(n.indexOf("fashion vendor")>-1)frag="50 social media";
+  else if(n.indexOf("50 social")>-1)frag="ai video adverts";
+  else if(n.indexOf("phone to first")>-1)frag="2027 planner";
+  else if(n.indexOf("2027 planner")>-1)frag="phone to first sale";
+  else if(n.indexOf("ai command")>-1)frag="ai slash commands";
+  else if(n.indexOf("ai slash")>-1)frag="ai video adverts";
+  else if(n.indexOf("ai video")>-1)frag="50 social media";
+  else if(n.indexOf("magical colouring")>-1)frag="funny animals";
+  else if(n.indexOf("funny animals")>-1)frag="magical colouring";
+  else if(n.indexOf("bible story")>-1)frag="magical colouring";
+  var pair=frag?find(frag):null;
+  return pair&&pair.id!==p.id?pair:null;
+}
+function showBundle(p){
+  var pair=bundlePair(p);if(!pair)return;
+  var total=p.num+pair.num;
+  addMsg("🎁 Bundle idea: add "+pair.name+" ("+pair.price+"). Together "+money(total)+" → "+money(total*0.9)+" with AFFILUX10 on Selar. Each item is bought separately on Selar.");
+  addProduct(pair,"Bundle pair • AFFILUX10 → "+money(discPrice(pair)));
+}
+function scheduleCloser(){
+  if(closerShown||buyClicked||closerTimer)return;
+  closerTimer=setTimeout(function(){closerTimer=null;showCloser()},30000);
+}
+function showCloser(){
+  if(closerShown||buyClicked||!lastPick)return;
+  closerShown=true;
+  addMsg("Before you go 🎁 Remember AFFILUX10: 10% off "+lastPick.name+" on Selar ("+lastPick.price+" → "+money(discPrice(lastPick))+"). Not ready yet? Get updates or ask Anthony on WhatsApp.");
+  addQuick([["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]]);
+  addWhatsApp("💬 Ask Anthony on WhatsApp","Hello Anthony, I am looking at "+lastPick.name+" on AFFILUXSTORE and need help");
+}
+function leadCapture(){
+  addMsg("Join AFFILUXSTORE updates 📩 New releases, flash-sale alerts and useful deals. No spam. Enter your email here, or use WhatsApp if you prefer.");
+  var d=document.createElement("div");d.className="zlead";
+  d.innerHTML="<label for='zoomerLeadEmail'>Email for updates</label><div class='zrow'><input id='zoomerLeadEmail' type='email' autocomplete='email' placeholder='you@example.com'><button type='button'>Join</button></div>";
+  var em=d.querySelector("input"),bt=d.querySelector("button");
+  function join(){
+    var email=em.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){addMsg("Please enter a valid email address, or tap WhatsApp below.");em.focus();return}
+    bt.disabled=true;bt.textContent="Joining…";
+    fetch("/api/newsletter",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({name:"",email:email,ref:"zoomer"})})
+    .then(function(r){return r.json().catch(function(){return{ok:r.ok}})})
+    .then(function(j){
+      addMsg(j&&j.stored?"✅ You are subscribed. Welcome to AFFILUXSTORE updates!":"✅ Thank you. Your signup was received; if updates do not arrive, Anthony can help on WhatsApp.");
+      d.remove();
+    })
+    .catch(function(){bt.disabled=false;bt.textContent="Join";addMsg("Sorry, that did not send. Please try again or use WhatsApp.");});
+  }
+  bt.addEventListener("click",join);
+  em.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();join()}});
+  msgs.appendChild(d);scrollDown();setTimeout(function(){em.focus()},80);
+  addWhatsApp("💬 Get help on WhatsApp instead");
+}
+function promoAnnouncer(){
+  addMsg("📣 Zoomer promo announcer\n\n🆕 Newest premium bundle: Fashion Vendor Instagram Sales Bundle — $50, or $45 with AFFILUX10 on Selar.\n🔥 Flash-sale picks: kids' books from $4.\n⭐ Store highlights customers explore: AI prompts, 2027 Planner and social media templates.\n\nTap one and I will show the exact price and buy link.");
+  addProduct(find("fashion vendor"),"New • AFFILUX10 → $45 on Selar");
+  addProduct(find("magical colouring"),"Flash-sale pick • AFFILUX10 → $3.60");
+  addQuick([["🛍️ Help me choose",salesHelper],["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]]);
+}
+var NEEDS=[
+ ["👗 Fashion selling",["fashion vendor","50 social media","ai video adverts"]],
+ ["🎨 Kids & family",["magical colouring","funny animals","bible story"]],
+ ["🤖 AI & content",["ai command codes","ai slash commands","ai video adverts","50 social media"]],
+ ["📱 Sell online",["phone to first sale","50 social media","2027 planner"]],
+ ["📅 Plan my year",["2027 planner","phone to first sale"]],
+ ["⚡ Home safety",["illumination"]]
+];
+function salesRecommend(need,budget){
+  flow=null;
+  var frags=need[1],picks=[];
+  frags.forEach(function(f){var p=find(f);if(p&&picks.indexOf(p)<0)picks.push(p)});
+  var within=picks.filter(function(p){return !budget||p.num<=budget});
+  if(!within.length){
+    var closest=picks.slice().sort(function(a,b){return a.num-b.num})[0]||books().sort(function(a,b){return a.num-b.num})[0];
+    addMsg("Your budget is "+money(budget)+". The closest honest match is "+closest.name+" at "+closest.price+" ("+money(discPrice(closest))+" with AFFILUX10 on Selar). I will not pretend it fits if it does not.");
+    addProduct(closest,"Closest match • AFFILUX10 → "+money(discPrice(closest)));
+    addQuick([["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]]);
+    return;
+  }
+  var best=within[0];
+  addMsg("🛍️ My best pick for "+need[0].replace(/^\S+\s/,"")+(budget?" within "+money(budget):"")+" is "+best.name+" — "+best.price+", or "+money(discPrice(best))+" with AFFILUX10 on Selar.");
+  addProduct(best,"Best pick • AFFILUX10 → "+money(discPrice(best)));
+  within.slice(1,3).forEach(function(p){addProduct(p,"Also fits • AFFILUX10 → "+money(discPrice(p)))});
+  showBundle(best);
+  addQuick([["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]]);
+}
+function askBudget(need){
+  flow={need:need};
+  addMsg("Good choice. What is your budget? Tap one, or type it like “$8”.");
+  addQuick([["$4",function(){salesRecommend(need,4)}],["$8",function(){salesRecommend(need,8)}],
+            ["$12",function(){salesRecommend(need,12)}],["$50 premium",function(){salesRecommend(need,50)}],
+            ["Show best anyway",function(){salesRecommend(need,null)}]]);
+}
+function salesHelper(){
+  flow={choosing:true};
+  addMsg("🛍️ Sales helper: what do you need most? I will ask your budget, then recommend the best product and a useful bundle pair.");
+  addQuick(NEEDS.map(function(n){return[n[0],function(){askBudget(n)}]}));
+}
+function supportHelp(kind){
+  var steps={
+    payment:"💳 Payment help\n1. Check the Selar checkout shows the right product and total.\n2. Type AFFILUX10 before paying for 10% off.\n3. If payment failed, do not pay twice — screenshot the error (hide card details) and send it to Anthony on WhatsApp.",
+    download:"⬇️ Download help\nAfter Selar payment, use the download link Selar shows/emails you. Books are PDF + EPUB; the Fashion Bundle is a ZIP with PDF, EPUB and PNG slides. If the file will not open, tell Anthony the product name and your phone type on WhatsApp.",
+    order:"🧾 Order help\nKeep your Selar receipt/order email. For digital items, delivery is through Selar after checkout. If you paid and cannot find the file, message Anthony with the product name and payment time — never send card PINs or passwords.",
+    general:"🛟 Support\nI can explain delivery, downloads, payment and discounts here. For a personal order problem, type it in the box and tap ⚠ Report a problem so it is flagged for Anthony, or use WhatsApp for urgent help."
+  };
+  addMsg(steps[kind]||steps.general);
+  addWhatsApp("💬 WhatsApp support","Hello Anthony, I need AFFILUXSTORE support with "+(kind||"my order"));
+  addQuick([["🎁 Discount code",function(){answer("discount code")}],["📩 Get updates",leadCapture]]);
+}
 function recommend(text,frags,note){
   addMsg(text);
-  var seen={};
-  frags.forEach(function(f){var p=find(f);if(p&&!seen[p.id]){seen[p.id]=1;addProduct(p,note)}});
+  var seen={},first=null;
+  frags.forEach(function(f){var p=find(f);if(p&&!seen[p.id]){seen[p.id]=1;if(!first)first=p;addProduct(p,note)}});
+  if(first&&first.room==="books")showBundle(first);
 }
 var INTENTS=[
+ {k:["help me choose","sales helper","recommend","which product","what should i buy","best product","my budget","budget is","i have $"],
+  fn:function(){salesHelper()}},
+ {k:["what's new","whats new","new product","latest","flash sale","flash-sale","trending","promo announcer","announcement","new release"],
+  fn:function(){promoAnnouncer()}},
+ {k:["newsletter","subscribe","get updates","join updates","not ready","remind me","notify me","email updates"],
+  fn:function(){leadCapture()}},
+ {k:["payment failed","payment problem","card declined","charged twice","pay failed"],
+  fn:function(){supportHelp("payment")}},
+ {k:["download problem","cannot download","can't download","file not opening","file wont open","file won't open","zip problem","epub problem","pdf problem"],
+  fn:function(){supportHelp("download")}},
+ {k:["order status","my order","receipt","paid but","already paid","order problem"],
+  fn:function(){supportHelp("order")}},
+ {k:["support","customer care","need support"],
+  fn:function(){supportHelp("general")}},
+ {k:["what can you do","your jobs","help menu","zoomer jobs"],
+  fn:function(){addMsg("I am Zoomer, your on-device AFFILUXSTORE assistant 🤖\n\n🛍️ Sales helper — budget + need → best product and bundle\n🎁 Discount closer — AFFILUX10 copy and reminder\n📩 Lead capture — newsletter updates or WhatsApp\n🛟 Support — delivery, download, payment and problems\n👀 Watchman — visits, enquiries and problems are logged for Anthony\n🧠 Upgrade brain — weak searches/questions are logged for Aj to improve the store\n📣 Promo announcer — new, flash-sale and highlight picks");
+    addQuick([["🛍️ Help me choose",salesHelper],["📣 What's new",promoAnnouncer],["📩 Get updates",leadCapture]])} },
  {k:["fashion","boutique","clothes","clothing","carousel","instagram sales","vendor","sell clothes","dress"],
   fn:function(){recommend("For fashion selling, this is our premium pick 👗\n\nFashion Vendor Instagram Sales Bundle — $50.00 on Selar. You get 300 editable PNG carousel slides (60 sets × 5) to upload to free Canva, plus the guide, captions and hooks.\n\n💡 Use promo code AFFILUX10 at Selar checkout for 10% off: $50 → $45 (Selar only).",["fashion vendor"],"AFFILUX10 → $45 on Selar")}},
  {k:["colouring","coloring","kids","children","child","activity","animal","bible","sunday school"],
@@ -647,7 +809,7 @@ var INTENTS=[
  {k:["first sale","make money","sell online","digital product","start selling","earn","business online","side hustle","income"],
   fn:function(){recommend("To start selling digital products from your phone 📱",["phone to first sale","2027 planner","50 social media"])}},
  {k:["discount","promo","coupon","affilux10","welcome5","offer","cheaper","price cut","10%","code"],
-  fn:function(){addMsg("Yes! Two real Selar promo codes 🎁\n\n• AFFILUX10 — 10% off at Selar checkout\n• WELCOME5 — 5% off at Selar checkout\n\nExample: Fashion Vendor Bundle $50 → $45 with AFFILUX10. The codes work on Selar only (not Gumroad or Jumia). Type the code at Selar checkout before you pay.");addProduct(find("fashion vendor"),"AFFILUX10 → $45 on Selar")}},
+  fn:function(){addMsg("Yes! Two real Selar promo codes 🎁\n\n• AFFILUX10 — 10% off at Selar checkout\n• WELCOME5 — 5% off at Selar checkout\n\nExample: Fashion Vendor Bundle $50 → $45 with AFFILUX10. The codes work on Selar only (not Gumroad or Jumia). Type the code at Selar checkout before you pay.");addProduct(find("fashion vendor"),"AFFILUX10 → $45 on Selar");addQuick([["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]])}},
  {k:["deliver","delivery","download","instant","how do i get","receive","shipping","pdf","epub","format"],
   fn:function(){addMsg("Digital books and bundles ⚡\nPay securely on Selar and your files are delivered via Selar straight after checkout — instant download, no shipping. Books come as PDF + EPUB, so you can read on your phone, tablet or computer.\n\nPhones and gadgets 📦 are physical items via Jumia — tap Buy on Jumia to see the price, delivery fee and time before you pay.")}},
  {k:["whatsapp","human","talk to","contact","help me","support","anthony","phone number","call"],
@@ -660,22 +822,39 @@ var INTENTS=[
  {k:["how to buy","how do i buy","checkout","pay","payment","order","buy now"],
   fn:function(){addMsg("Buying is easy 🛒\n1. Tap a product, then Buy on Selar (digital books) or Buy on Jumia (phones/gadgets).\n2. Pay securely on that checkout page.\n3. Digital files are delivered via Selar instantly after payment.\n\nTip: use AFFILUX10 for 10% off on Selar. Need help?");addWhatsApp()}},
  {k:["refund","return","money back","problem","not working","didn't receive","did not receive","complaint"],
-  fn:function(){addMsg("Sorry about that 🙏 Please message Anthony on WhatsApp with your order details and he will help you directly.");addWhatsApp("💬 Get help on WhatsApp")}},
+  fn:function(){supportHelp("order");addMsg("You can also type the problem in the box below and tap ⚠ Report a problem — Zoomer flags it for Anthony.")}},
  {k:["hello","hi ","hey","good morning","good afternoon","good evening","how far"],
   fn:function(){addMsg("Hello! 👋 I'm Zoomer, your AFFILUXSTORE assistant. Tell me what you need — fashion templates, kids' books, AI prompts, a planner, or help with a discount — and I'll point you to the right product.")}},
  {k:["thank","thanks","great","nice"],
   fn:function(){addMsg("You're welcome! 😊 Anything else I can help you find at AFFILUXSTORE?")}},
  {k:["who are you","your name","are you ai","are you human","zoomer"],
-  fn:function(){addMsg("I'm Zoomer 🤖, the store assistant built into AFFILUXSTORE. I answer instantly on your device from the store catalogue — products, prices, discounts and delivery. For personal help, Anthony is on WhatsApp.");addWhatsApp()}}
+  fn:function(){addMsg("I'm Zoomer 🤖, the honest on-device store assistant built into AFFILUXSTORE. I help you choose by budget, copy AFFILUX10, join updates, get support and see new/flash picks. Visits, enquiries, problems and weak searches are logged so Anthony and Aj can improve the store. For personal help, Anthony is on WhatsApp.");addWhatsApp()}}
 ];
 function answer(raw){
   var q=" "+raw.toLowerCase().trim()+" ";
+  var budgetMatch=q.match(/(?:budget[^0-9$]*\$?|under\s*\$?|\$)\s*(\d+(?:\.\d+)?)/);
+  var typedBudget=budgetMatch?parseFloat(budgetMatch[1]):null;
+  if(flow&&flow.need&&typedBudget){salesRecommend(flow.need,typedBudget);return}
+  if(typedBudget){
+    for(var ni=0;ni<NEEDS.length;ni++){
+      var label=NEEDS[ni][0].toLowerCase();
+      if((label.indexOf("fashion")>-1&&/fashion|boutique|cloth/.test(q))||
+         (label.indexOf("kids")>-1&&/kids|children|colouring|coloring|bible/.test(q))||
+         (label.indexOf("ai")>-1&&/\bai\b|prompt|content|template/.test(q))||
+         (label.indexOf("sell online")>-1&&/sell online|first sale|make money/.test(q))||
+         (label.indexOf("plan")>-1&&/planner|budget planner|plan my/.test(q))||
+         (label.indexOf("home")>-1&&/electric|home safety/.test(q))){
+        salesRecommend(NEEDS[ni],typedBudget);return;
+      }
+    }
+  }
   var under=q.match(/under\s*\$?\s*(\d+)/);
   if(under||/cheap|lowest|affordable/.test(q)){
     var max=under?parseFloat(under[1]):8;
     var picks=catalogue().filter(function(p){return p.room==="books"&&p.num&&p.num<=max}).sort(function(a,b){return a.num-b.num}).slice(0,4);
     if(picks.length){addMsg("Here are digital picks at $"+max+" or less 💰 (AFFILUX10 takes another 10% off on Selar):");
-      picks.forEach(function(p){addProduct(p)});return}
+      picks.forEach(function(p){addProduct(p)});showBundle(picks[0]);
+      addQuick([["📋 Copy AFFILUX10",copyCode],["📩 Get updates",leadCapture]]);return}
   }
   for(var i=0;i<INTENTS.length;i++){
     var it=INTENTS[i];
@@ -685,21 +864,24 @@ function answer(raw){
   var scored=catalogue().map(function(p){var n=p.name.toLowerCase();var s=words.filter(function(w){return n.indexOf(w)>-1}).length;return{p:p,s:s}})
     .filter(function(x){return x.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,3);
   if(scored.length){addMsg("These look closest to what you asked for 🔎");scored.forEach(function(x){addProduct(x.p)});return}
-  addMsg("I want to help with that 🙏 I know the AFFILUXSTORE catalogue best — try asking about fashion templates, kids' books, AI prompts, the 2027 planner, discounts or delivery. Or chat with Anthony directly:");
+  addMsg("I want to help with that 🙏 I know the AFFILUXSTORE catalogue best — try Help me choose, What's new, fashion templates, kids' books, AI prompts, discounts, support or delivery. Your question is logged so Aj can improve Zoomer.");
+  addQuick([["🛍️ Help me choose",salesHelper],["📣 What's new",promoAnnouncer],["📩 Get updates",leadCapture]]);
   addWhatsApp();
 }
-var CHIPS=["👗 Fashion templates","🎨 Kids' books","🤖 AI prompts","📅 2027 planner","🎁 Discount code","⚡ How delivery works","💬 WhatsApp help"];
+var CHIPS=["🛍️ Help me choose","📣 What's new","👗 Fashion templates","🎨 Kids' books","🤖 AI prompts","🎁 Discount code","📩 Get updates","🛟 Support","💬 WhatsApp help"];
 CHIPS.forEach(function(c){
   var b=document.createElement("button");b.type="button";b.textContent=c;
   b.addEventListener("click",function(){addMsg(c,"me");setTimeout(function(){answer(c)},180)});
   chips.appendChild(b);
 });
-function toggle(open){
+function toggle(open,force){
+  if(!open&&!force&&lastPick&&!buyClicked&&!closerShown){showCloser();return}
   panel.classList.toggle("open",open);
   btn.setAttribute("aria-expanded",open?"true":"false");
   if(open){
     if(!greeted){greeted=true;
-      addMsg("Hello! 👋 I'm Zoomer, your AFFILUXSTORE assistant.\n\nI can help you find the right product, check prices and discounts, and explain delivery. What are you looking for today?");}
+      addMsg("Hello! 👋 I'm Zoomer, your AFFILUXSTORE assistant.\n\n📣 New premium pick: Fashion Vendor Bundle $50 → $45 with AFFILUX10 on Selar. I can help you choose by budget, copy the discount, join updates or get support. What do you need today?");
+      addQuick([["🛍️ Help me choose",salesHelper],["📣 What's new",promoAnnouncer],["📋 Copy AFFILUX10",copyCode]]);}
     setTimeout(function(){input.focus()},60);
   }else{btn.focus()}
 }
