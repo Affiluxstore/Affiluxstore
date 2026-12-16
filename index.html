@@ -474,8 +474,71 @@ ${news.length?`<table class="be-table"><tr><th>Name</th><th>Email</th><th>Ref</t
 ${revs.length?revs.map((r,i)=>`<div class="be-review"><span class="be-stars">${"★".repeat(r.rating)}</span> <b>${esc(r.name)}</b> on ${esc(P[r.pid]?P[r.pid].name:"product")} <span class="be-small">${new Date(r.t).toLocaleDateString()}</span><p>${esc(r.text)}</p><button class="remove" onclick="deleteReview(${i})">Delete review</button></div>`).join(""):"<p class=be-small>No reviews on this device yet.</p>"}</div>
 <div class="be-card" style="margin-top:14px"><h3>🧾 Order enquiries (not paid orders)</h3>
 ${enq.length?`<table class="be-table"><tr><th>Product</th><th>Buyer</th><th>Email</th><th>Ref/Promo</th><th>Date</th></tr>${enq.map(x=>`<tr><td>${esc(x.product)} (${esc(x.price)})</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc([x.ref,x.promo].filter(Boolean).join(" / ")||"-")}</td><td>${new Date(x.t).toLocaleDateString()}</td></tr>`).join("")}</table>`:"<p class=be-small>No order enquiries on this device yet.</p>"}</div>
+<div class="be-card" style="margin-top:14px"><h3>🔔 Zoomer store alerts (server)</h3><p class="be-small">Customer visits, product/Buy clicks, Zoomer questions, problem reports and page errors are stored server-side in Cloudflare KV via <b>/api/store-events</b>. Questions, problems and errors are flagged <b>immediate</b> for Aj\u2019s scheduled check to alert Anthony; visits/clicks are daily summary counts. Customer messages are <b>not shown here and never listed publicly</b> (GET /api/store-events returns 405) — they are read only in the Cloudflare dashboard/API with your own account. This store does not send SMS/email/WhatsApp by itself; the alert arrives when Aj checks the new immediate events. Weak points (searches with no result, Zoomer fallback answers) are logged as <b>evt:weakpoint:*</b> for Aj to summarise and propose safe upgrades — live merges or spending still need Anthony\u2019s approval; Zoomer does not deploy code by itself.</p></div>
 </section>`}
 let nlFormEl=document.getElementById("nlForm");if(nlFormEl)nlFormEl.addEventListener("submit",submitNewsletter);
+
+
+/* ===== Zoomer store alerts (free pipeline) =====
+   Sends small events to /api/store-events (Cloudflare Pages Function + KV).
+   Visits/clicks are stored for daily summary counts. Zoomer questions,
+   problem reports and page errors are flagged "immediate" so Aj's
+   scheduled check can alert Anthony. This page does not send SMS/email/
+   WhatsApp itself. Only the message a customer types, plus the product/
+   page being viewed, is sent - no name, email or device details. */
+const STORE_EVENTS_ENDPOINT="/api/store-events";
+function alertSessionId(){try{let k="affilux_alert_session",v=sessionStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36);sessionStorage.setItem(k,v)}return v}catch(e){return ""}}
+function currentProductName(){try{let r=route();if(r.room==="product"&&P[+r.arg])return P[+r.arg].name}catch(e){}return ""}
+async function sendStoreEvent(type,extra){
+  try{
+    let r=await fetch(STORE_EVENTS_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+      body:JSON.stringify(Object.assign({type:type,room:route().room,session:alertSessionId()},extra||{}))});
+    return await r.json().catch(()=>({ok:r.ok}));
+  }catch(e){return {ok:false,stored:false}}
+}
+window.__affiluxSendStoreEvent=sendStoreEvent;
+window.__affiluxCurrentProduct=currentProductName;
+/* Weak-point log: searches that find nothing (for Aj review, not alerts). */
+function alertSearchCheck(){try{
+  let r=route();if(r.room!=="search")return;
+  let q=(r.arg||"").trim();if(q.length<2)return;
+  let hits=P.filter(p=>(p.name+" "+p.cat+" "+p.seller+" "+(p.desc||"")+" "+(p.tag||"")).toLowerCase().includes(q.toLowerCase()));
+  if(hits.length)return;
+  let key="affilux_alert_noresult_"+q.toLowerCase().slice(0,80);
+  if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");
+  sendStoreEvent("search_no_result",{message:q.slice(0,120)});
+}catch(e){}}
+addEventListener("hashchange",()=>setTimeout(alertSearchCheck,0));
+setTimeout(alertSearchCheck,0);
+
+/* One visit event per browser session (not per page), never from #/admin. */
+(function alertVisit(){try{
+  if(route().room==="admin")return;
+  if(sessionStorage.getItem("affilux_alert_visit"))return;
+  sessionStorage.setItem("affilux_alert_visit","1");
+  sendStoreEvent("visit",{product:currentProductName()});
+}catch(e){}})();
+/* Product clicks and Buy clicks (summary counts, throttled). */
+let alertLastClick={};
+document.addEventListener("click",e=>{
+  let a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
+  let href=a.getAttribute("href")||"",type="",product="";
+  let m=href.match(/^#\/product\/(\d+)/);
+  if(m&&P[+m[1]]){type="product_click";product=P[+m[1]].name}
+  else if(/selar\.com|jumia\./.test(a.href||"")){type="buy_click";product=currentProductName();
+    if(!product){let card=a.closest(".card,.zprod,article,section,div");let h=card&&card.querySelector("h3,h2,b");product=h?h.textContent.trim().slice(0,160):""}}
+  if(!type)return;
+  let key=type+"|"+product,now=Date.now();
+  if(alertLastClick[key]&&now-alertLastClick[key]<3000)return;
+  alertLastClick[key]=now;
+  sendStoreEvent(type,{product:product});
+});
+/* Page errors: at most one report per session, message only. */
+addEventListener("error",e=>{try{
+  if(sessionStorage.getItem("affilux_alert_error"))return;
+  sessionStorage.setItem("affilux_alert_error","1");
+  sendStoreEvent("client_error",{product:currentProductName(),message:String(e.message||"Page error").slice(0,300)});
+}catch(err){}});
 
 render();
 </script><!-- AFFILUXSTORE assistant: Zoomer (free on-device store assistant) -->
@@ -525,7 +588,7 @@ render();
     <input id="zoomerInput" type="text" autocomplete="off" maxlength="300" placeholder="Ask Zoomer… e.g. fashion templates">
     <button type="submit">Send</button>
   </form>
-  <div class="znote">Zoomer is a smart store assistant built into AFFILUXSTORE and answers on your device from the store catalogue. For anything else, Anthony can help on WhatsApp.</div>
+  <div class="znote">Zoomer answers instantly from the store catalogue. Questions you type and problem reports are also passed to Anthony so he can help you. For urgent help, Anthony is on WhatsApp.</div>
 </section>
 <script>
 (function(){
@@ -652,4 +715,49 @@ form.addEventListener("submit",function(e){
 })();
 </script>
 <!-- /AFFILUXSTORE assistant: Zoomer -->
+<script>
+/* Zoomer alerts: typed questions -> zoomer_enquiry (immediate);
+   "Report a problem" button -> problem_report (immediate). */
+(function(){
+  var form=document.getElementById("zoomerForm"),input=document.getElementById("zoomerInput"),
+      chips=document.getElementById("zoomerChips"),msgs=document.getElementById("zoomerMsgs");
+  if(!form||!input||!window.__affiluxSendStoreEvent)return;
+  function note(text){if(!msgs)return;var d=document.createElement("div");d.className="zmsg bot";d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+  var lastQuestion="";
+  form.addEventListener("submit",function(){
+    var v=input.value.trim();if(v.length<3)return;
+    lastQuestion=v;
+    window.__affiluxSendStoreEvent("zoomer_enquiry",{product:window.__affiluxCurrentProduct(),message:v.slice(0,1000)});
+  });
+  /* Weak-point log: Zoomer fallback / no-match answers, for Aj review.
+     Aj summarises these and proposes upgrades; live merges/spending
+     still need Anthony approval. No autonomous code deployment. */
+  if(msgs&&window.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){m.addedNodes.forEach(function(n){
+        if(n.nodeType===1&&n.classList&&n.classList.contains("bot")&&
+           n.textContent.indexOf("I want to help with that")===0&&lastQuestion){
+          window.__affiluxSendStoreEvent("zoomer_fallback",{product:window.__affiluxCurrentProduct(),message:lastQuestion.slice(0,1000)});
+          lastQuestion="";
+        }})});
+    }).observe(msgs,{childList:true});
+  }
+  if(chips){
+    var b=document.createElement("button");b.type="button";b.id="zoomerReportProblem";
+    b.textContent="⚠ Report a problem";
+    b.addEventListener("click",function(){
+      var v=input.value.trim();
+      if(v.length<3){note("Sorry something is not working 🙏 Type what went wrong in the box below, then tap ⚠ Report a problem again and Zoomer will flag it for Anthony straight away.");input.focus();return}
+      input.value="";
+      window.__affiluxSendStoreEvent("problem_report",{product:window.__affiluxCurrentProduct(),message:v.slice(0,1000)})
+        .then(function(res){
+          note(res&&res.ok&&res.stored
+            ? "✅ Thank you — Zoomer has flagged this problem for Anthony. For urgent help, message him on WhatsApp: 07047960619."
+            : "Sorry, that report did not send. Please message Anthony on WhatsApp: 07047960619.");
+        });
+    });
+    chips.appendChild(b);
+  }
+})();
+</script>
 </body></html>
