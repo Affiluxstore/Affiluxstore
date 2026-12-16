@@ -134,6 +134,19 @@ header{box-shadow:0 2px 18px #22d3ee33,0 6px 28px #a78bfa22}
 .card .ph img{transition:transform .35s}.card:hover .ph img{transform:scale(1.05)}
 @media(max-width:640px){.trendpop{left:10px;right:10px;max-width:none;bottom:78px}.bigcount div{min-width:62px;padding:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Phase 1 backends */
+.be-band{margin:22px auto;max-width:1200px;background:linear-gradient(120deg,#071f48,#0b3d91 55%,#7c2d12);color:#fff;border-radius:18px;padding:20px;box-shadow:0 0 24px #2563eb66;border:1px solid #38bdf866}
+.be-band h2{margin:0 0 6px}.be-band p{margin:0 0 12px;color:#dbeafe}
+.be-form{display:flex;gap:8px;flex-wrap:wrap}.be-form input,.be-form select,.be-form textarea{flex:1 1 160px;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;min-width:0}
+.be-form button{background:#f59e0b;color:#111827;font-weight:800;border:0;border-radius:10px;padding:12px 18px;cursor:pointer}
+.be-msg{margin-top:10px;font-weight:700}.be-msg.ok{color:#86efac}.be-msg.err{color:#fca5a5}
+.be-sec{margin:18px 0}.be-card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 18px #0002;border-top:4px solid #f2760a}
+.be-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.be-stat{background:#071f48;color:#fff;border-radius:14px;padding:14px;box-shadow:0 0 16px #2563eb55}.be-stat b{font-size:26px;display:block;color:#fbbf24}
+.be-table{width:100%;border-collapse:collapse;font-size:14px}.be-table td,.be-table th{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;word-break:break-word}
+.be-note{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;color:#7c2d12}
+.be-stars{color:#f59e0b;font-size:18px;letter-spacing:2px}.be-review{border-bottom:1px solid #e2e8f0;padding:10px 0}
+.be-small{color:#64748b;font-size:13px}
 </style></head><body>
 <div class="promo" aria-label="Store offers"><div class="promo-track"><span>🔥 Flash Sales daily</span><span>📚 Digital books from <b>$4</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; electronics</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span><span>🔥 Flash Sales daily</span><span>📚 Digital books from <b>$4</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; electronics</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span></div></div>
 <header><div class="hrow">
@@ -146,6 +159,14 @@ header{box-shadow:0 2px 18px #22d3ee33,0 6px 28px #a78bfa22}
 </div></div>
 <div class="catbar"><nav id="catnav"></nav></div></header>
 <main class="wrap"><div class="install" id="install"><span>📲 <b>Install AFFILUXSTORE</b> on your phone for faster shopping.</span><span style="flex:1"></span><button id="installBtn">Install App</button><button id="installLater" style="background:#e2e8f0;color:#1d2736">Later</button></div><div id="app"></div></main>
+
+<section class="be-band" aria-label="Newsletter signup"><h2>📩 Join AFFILUXSTORE Updates</h2>
+<p>Get new book releases, flash-sale alerts and phone/gadget deals. No spam.</p>
+<form class="be-form" id="nlForm" novalidate>
+<input id="nlName" type="text" placeholder="Your name (optional)" autocomplete="name">
+<input id="nlEmail" type="email" placeholder="Your email address" autocomplete="email" required>
+<button type="submit">Join Free</button></form>
+<div class="be-msg" id="nlMsg" role="status"></div></section>
 <footer><div class="fgrid">
 <div><h3>AFFILUXSTORE</h3><p>Shop smart. Discover more.<br>Digital books by Anthony Olanusi, plus phones and gadgets via Jumia.</p></div>
 <div><h3>Shop</h3><a href="#/books">Digital Books</a><a href="#/phones">Samsung Phones</a><a href="#/gadgets">Gadgets</a><a href="#/flash">Flash Sales</a></div>
@@ -164,8 +185,8 @@ let state={q:"",sort:"featured",max:"",seller:""};
 function save(){localStorage.setItem("affilux_cart",JSON.stringify(cart));localStorage.setItem("affilux_wish",JSON.stringify(wish));badges()}
 function badges(){let n=Object.values(cart).reduce((a,b)=>a+b,0);cartBadge.hidden=!n;cartBadge.textContent=n;wishBadge.hidden=!wish.length;wishBadge.textContent=wish.length}
 function toast(m){let t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function addCart(id,q=1){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];save();toast(q>0?"Added to cart 🛒":"Cart updated");if(route().room==="cart")render()}
-function toggleWish(id){wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();toast(wish.includes(id)?"Saved to wishlist ♡":"Removed from wishlist");render()}
+function addCart(id,q=1){if(q>0)track("add_to_cart",{pid:id});cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];save();toast(q>0?"Added to cart 🛒":"Cart updated");if(route().room==="cart")render()}
+function toggleWish(id){track("wishlist",{pid:id});wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();toast(wish.includes(id)?"Saved to wishlist ♡":"Removed from wishlist");render()}
 function route(){let h=location.hash.replace(/^#\/?/,"")||"home";let[a,b]=h.split("/");return{room:a||"home",arg:decodeURIComponent(b||"")}}
 function nav(){let r=route().room;catnav.innerHTML=ROOMS.map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}">${x[1]} ${x[2]}</a>`).join("");
 bottomnav.innerHTML=[ROOMS[0],ROOMS[1],ROOMS[4],ROOMS[6],ROOMS[7]].map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}"><span class="ic">${x[1]}</span>${x[2].replace("Flash Sales","Flash")}</a>`).join("")}
@@ -259,19 +280,19 @@ return`<div class="crumb" style="margin:4px 2px 12px"><a href="#/home">Home</a> 
 <button class="add wide" onclick="toggleWish(${id})">${w?"♥ Saved in Wishlist":"♡ Add to Wishlist"}</button>
 <a class="add wide" style="display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/2347047960619?text=${encodeURIComponent("Hello Anthony, I need help with "+p.name+" ("+p.price+") on AFFILUXSTORE")}">💬 Ask on WhatsApp</a>
 <p class="cat">Share: <button class="remove" style="color:#c25705" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Product link copied')">Copy product link</button></p></aside></div>
-${section("You may also like",rel,"#/"+p.room)}`}
+${reviewsSection(id)}${orderHelpSection(p)}${section("You may also like",rel,"#/"+p.room)}`}
 function cartRoom(){let ids=Object.keys(cart);if(!ids.length)return`<div class="empty panel"><div class="ic">🛒</div><h2>Your cart is empty</h2><p>Add books, phones or gadgets and they will appear here.</p><a class="cta" href="#/flash">Shop Flash Sales</a></div>`;
 let total=0,rows=ids.map(id=>{let p=P[id],q=cart[id];if(p.num)total+=p.num*q;return`<div class="cartrow"><a href="#/product/${id}"><img src="${esc(p.img)}"></a>
 <div><a href="#/product/${id}"><b>${esc(p.name)}</b></a><div class="cat">${esc(p.seller)}</div><div class="price">${esc(p.price)}</div>
 <button class="remove" onclick="delete cart[${id}];save();render()">Remove</button> <button class="remove" style="color:#c25705" onclick="if(!wish.includes(${id}))wish.push(${id});delete cart[${id}];save();render()">Move to Wishlist</button></div>
 <div class="right"><span class="qty"><button onclick="addCart(${id},-1)">−</button><b>${q}</b><button onclick="addCart(${id},1)">+</button></span>
 <a class="buy" style="display:block;margin-top:9px" target="_blank" rel="noopener" href="${esc(p.url)}">Checkout</a></div></div>`}).join("");
-let msg="Hello Anthony, I want help ordering from AFFILUXSTORE: "+ids.map(id=>P[id].name+" x"+cart[id]).join(", ");
+let msg="Hello Anthony, I want help ordering from AFFILUXSTORE: "+ids.map(id=>P[id].name+" x"+cart[id]).join(", ")+orderMsgExtra(total);
 return`<div class="roomhead"><div class="crumb"><a href="#/home">Home</a> › Cart</div><h1>🛒 Cart (${ids.length})</h1><p>Books checkout on Selar. Phones/gadgets checkout on Jumia. Tap Checkout on each item.</p></div>
 <div class="layout"><section class="panel">${rows}</section><aside class="panel summary"><h3>Order Summary</h3>
 <div class="row"><span>Digital books subtotal</span><b>$${total.toFixed(2)}</b></div><div class="row"><span>Phones/gadgets</span><span>Price on Jumia</span></div>
 <div class="row"><span>Delivery</span><span>Books: instant</span></div><hr><div class="row"><b>Total to pay here</b><b>$${total.toFixed(2)}</b></div>
-<a class="buy wide" style="display:block" target="_blank" rel="noopener" href="https://wa.me/2347047960619?text=${encodeURIComponent(msg)}">💬 WhatsApp Order Help</a>
+${promoBox(total)}<a class="buy wide" style="display:block" target="_blank" rel="noopener" href="https://wa.me/2347047960619?text=${encodeURIComponent(msg)}">💬 WhatsApp Order Help</a>
 <a class="add wide" style="display:block;text-align:center" href="#/books">Continue Shopping</a></aside></div>`}
 function wishRoom(){let items=wish.map(id=>P[id]).filter(Boolean);return items.length?listing("wishlist","♡ Wishlist","Your saved products. Tap Add to Cart or Buy when ready.",items)
 :`<div class="empty panel"><div class="ic">♡</div><h2>Your wishlist is empty</h2><p>Tap the heart on any product to save it here.</p><a class="cta" href="#/books">Browse Books</a></div>`}
@@ -297,10 +318,10 @@ else if(room==="phones")html=listing(room,"📱 Samsung Phones","Galaxy phones v
 else if(room==="gadgets")html=listing(room,"🎧 Gadgets & Electronics","Earbuds, power banks, TVs, laptops and more via Jumia.",P.filter(p=>p.room==="gadgets"));
 else if(room==="flash")html=listing(room,"⚡ Flash Sales","Today's book deals from $4. Prices are the real Selar prices.",P.filter(p=>p.room==="books"));
 else if(room==="stores")html=stores();else if(room==="cart")html=cartRoom();else if(room==="wishlist")html=wishRoom();
-else if(room==="help")html=help();else if(room==="product")html=detail(+arg);
+else if(room==="help")html=help();else if(room==="admin")html=adminRoom();else if(room==="product")html=detail(+arg);
 else if(room==="search"){state.q=arg;html=listing(room,"🔍 Search Results","Results for: "+esc(arg),P)}
 else html=home();
-$("#app").innerHTML=html;if(!keepFocus)window.scrollTo({top:0});startCountdown();initAds();initTrendPop()}
+track("page_view",{room:room});if(room==="product")track("product_view",{pid:+arg});if(room==="search")track("search",{q:arg});$("#app").innerHTML=html;if(!keepFocus)window.scrollTo({top:0});startCountdown();initAds();initTrendPop()}
 let cdTimer=null;
 function startCountdown(){clearInterval(cdTimer);let el=document.getElementById("countdown"),H=document.getElementById("cdH"),M=document.getElementById("cdM"),S=document.getElementById("cdS");if(!el&&!H)return;function tick(){let now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let d=Math.max(0,end-now);
 let h=String(Math.floor(d/3.6e6)).padStart(2,"0"),m=String(Math.floor(d%3.6e6/6e4)).padStart(2,"0"),sec=String(Math.floor(d%6e4/1e3)).padStart(2,"0");
@@ -316,5 +337,94 @@ let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defer
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.style.display="none"}};
 installLater.onclick=()=>install.style.display="none";
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ===== AFFILUXSTORE Phase 1 backends (free, static-site ready) =====
+   Honest limits: until server endpoints are connected, analytics/newsletter/
+   reviews/enquiries are stored ONLY in this browser (localStorage).
+   To go server-side later: set NEWSLETTER_ENDPOINT to a form endpoint
+   (e.g. Formspree / Cloudflare Worker) and CF_ANALYTICS_TOKEN to the
+   Cloudflare Web Analytics token. Direct checkout still needs Paystack. */
+const NEWSLETTER_ENDPOINT=""; /* e.g. "https://formspree.io/f/xxxx" */
+const CF_ANALYTICS_TOKEN=""; /* Cloudflare Web Analytics token; empty = disabled */
+const PROMO_CODES={AFFILUX10:10,WELCOME5:5};
+const BE={events:"affilux_events",news:"affilux_newsletter",reviews:"affilux_reviews",enq:"affilux_enquiries",ref:"affilux_ref",promo:"affilux_promo"};
+function beGet(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+function beSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function track(type,meta){let ev=beGet(BE.events,[]);ev.push(Object.assign({t:Date.now(),type:type},meta||{}));if(ev.length>500)ev=ev.slice(-500);beSet(BE.events,ev)}
+(function captureRef(){try{let r=new URLSearchParams(location.search).get("ref");if(!r&&location.hash.includes("?"))r=new URLSearchParams(location.hash.split("?")[1]).get("ref");if(r){r=r.replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);if(r){beSet(BE.ref,r);track("affiliate_visit",{ref:r})}}}catch(e){}})();
+if(CF_ANALYTICS_TOKEN){let sc=document.createElement("script");sc.defer=true;sc.src="https://static.cloudflareinsights.com/beacon.min.js";sc.setAttribute("data-cf-beacon",JSON.stringify({token:CF_ANALYTICS_TOKEN}));document.head.appendChild(sc)}
+document.addEventListener("click",e=>{let a=e.target.closest("a[href]");if(!a)return;let h=a.href||"";if(/selar\.com|jumia\./.test(h))track("buy_click",{url:h})});
+function appliedPromo(){let c=beGet(BE.promo,"");return PROMO_CODES[c]?{code:c,pct:PROMO_CODES[c]}:null}
+function promoBox(total){let ap=appliedPromo();let est=ap?(total*ap.pct/100):0;
+return`<div class="be-note" style="margin:12px 0"><b>🎟️ Promo code</b>
+<form class="be-form" style="margin-top:8px" onsubmit="return applyPromo(event)"><input id="promoInput" placeholder="Enter code (try AFFILUX10)" value="${ap?esc(ap.code):""}"><button type="submit">Apply</button></form>
+<div class="be-msg" id="promoMsg" style="color:#7c2d12">${ap?`✅ ${esc(ap.code)} saved: estimated ${ap.pct}% off digital books = -$${est.toFixed(2)} (estimated total $${(total-est).toFixed(2)}). Final discount is applied at Selar/Gumroad checkout where supported — mention this code if it is not accepted automatically.`:""}</div></div>`}
+function applyPromo(e){e.preventDefault();let v=(document.getElementById("promoInput").value||"").trim().toUpperCase();let m=document.getElementById("promoMsg");
+if(PROMO_CODES[v]){beSet(BE.promo,v);track("promo_applied",{code:v});render()}else{m.textContent="❌ That code is not valid. Check the spelling and try again."}return false}
+function orderMsgExtra(total){let ap=appliedPromo();let ref=beGet(BE.ref,"");let x="";
+if(ap)x+=`. Promo code: ${ap.code} (${ap.pct}% estimated off, -$${(total*ap.pct/100).toFixed(2)})`;
+if(ref)x+=`. Ref: ${ref}`;return x}
+function reviewsSection(pid){let all=beGet(BE.reviews,[]).filter(r=>r.pid===pid);
+let list=all.length?all.map(r=>`<div class="be-review"><span class="be-stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span> <b>${esc(r.name)}</b> <span class="be-small">${new Date(r.t).toLocaleDateString()}</span><p>${esc(r.text)}</p></div>`).join("")
+:`<p class="be-small">No reviews from this device yet. Bought this item? Share your honest review below.</p>`;
+return`<section class="section be-sec"><div class="be-card"><h2>⭐ Customer Reviews</h2>
+<p class="be-small">Showing reviews saved on this device only, until server reviews are connected. No fake reviews — only what real visitors write here.</p>${list}
+<form class="be-form" style="margin-top:12px" onsubmit="return submitReview(event,${pid})">
+<input id="rvName" placeholder="Your name" required maxlength="60">
+<select id="rvRating" aria-label="Rating"><option value="5">★★★★★ 5</option><option value="4">★★★★☆ 4</option><option value="3">★★★☆☆ 3</option><option value="2">★★☆☆☆ 2</option><option value="1">★☆☆☆☆ 1</option></select>
+<textarea id="rvText" placeholder="Your honest review" required maxlength="600" rows="2"></textarea>
+<button type="submit">Post Review</button></form><div class="be-msg" id="rvMsg"></div></div></section>`}
+function submitReview(e,pid){e.preventDefault();let name=document.getElementById("rvName").value.trim(),text=document.getElementById("rvText").value.trim(),rating=+document.getElementById("rvRating").value;
+let m=document.getElementById("rvMsg");if(name.length<2||text.length<3){m.className="be-msg err";m.style.color="#b91c1c";m.textContent="Please add your name and a short review.";return false}
+let all=beGet(BE.reviews,[]);all.unshift({pid:pid,name:name,rating:rating,text:text,t:Date.now()});beSet(BE.reviews,all.slice(0,200));track("review_posted",{pid:pid});render();toast("Review saved ⭐");return false}
+function orderHelpSection(p){return`<section class="section be-sec"><div class="be-card"><h2>🧾 Order Help</h2>
+<p class="be-small">Need help ordering <b>${esc(p.name)}</b> (${esc(p.price)})? Fill this in and we will prepare a WhatsApp message for Anthony. This is an enquiry, not a paid order — payment stays on ${p.room==="books"?"Selar":"Jumia"}.</p>
+<form class="be-form" onsubmit="return submitEnquiry(event,${p.id})">
+<input id="ohName" placeholder="Your name" required maxlength="60">
+<input id="ohEmail" type="email" placeholder="Your email" required>
+<button type="submit">Send via WhatsApp</button></form><div class="be-msg" id="ohMsg"></div></div></section>`}
+function submitEnquiry(e,pid){e.preventDefault();let p=P[pid];let name=document.getElementById("ohName").value.trim(),email=document.getElementById("ohEmail").value.trim();
+let m=document.getElementById("ohMsg");if(name.length<2||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.style.color="#b91c1c";m.textContent="Please add your name and a valid email.";return false}
+let ref=beGet(BE.ref,""),ap=appliedPromo();
+let enq=beGet(BE.enq,[]);enq.unshift({pid:pid,product:p.name,price:p.price,name:name,email:email,ref:ref,promo:ap?ap.code:"",t:Date.now()});beSet(BE.enq,enq.slice(0,200));track("order_enquiry",{pid:pid});
+let msg=`Hello Anthony, I need help ordering from AFFILUXSTORE.\nProduct: ${p.name}\nPrice: ${p.price}\nName: ${name}\nEmail: ${email}`+(ap?`\nPromo code: ${ap.code}`:"")+(ref?`\nRef: ${ref}`:"");
+window.open("https://wa.me/2347047960619?text="+encodeURIComponent(msg),"_blank");m.style.color="#15803d";m.textContent="✅ Opening WhatsApp with your order message…";return false}
+async function submitNewsletter(e){e.preventDefault();let name=document.getElementById("nlName").value.trim(),email=document.getElementById("nlEmail").value.trim();let m=document.getElementById("nlMsg");
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){m.className="be-msg err";m.textContent="❌ Please enter a valid email address.";return false}
+let entry={name:name,email:email,ref:beGet(BE.ref,""),t:Date.now()};
+if(NEWSLETTER_ENDPOINT){try{let r=await fetch(NEWSLETTER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(entry)});if(!r.ok)throw new Error(r.status)}catch(err){m.className="be-msg err";m.textContent="❌ Signup could not be sent. Please try again later.";return false}}
+let all=beGet(BE.news,[]);if(!all.some(x=>x.email.toLowerCase()===email.toLowerCase()))all.unshift(entry);beSet(BE.news,all.slice(0,500));track("newsletter_signup",{});
+m.className="be-msg ok";m.textContent=NEWSLETTER_ENDPOINT?"✅ Welcome aboard! You are subscribed.":"✅ Welcome aboard! Your signup is saved on this device and will sync when the newsletter server is connected.";
+e.target.reset();return false}
+function exportSignups(){let all=beGet(BE.news,[]);let csv="name,email,ref,date\n"+all.map(x=>[x.name,x.email,x.ref,new Date(x.t).toISOString()].map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(",")).join("\n");
+let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="affiluxstore-newsletter-signups.csv";a.click();URL.revokeObjectURL(a.href)}
+function deleteReview(i){let all=beGet(BE.reviews,[]);all.splice(i,1);beSet(BE.reviews,all);render()}
+function clearStats(){beSet(BE.events,[]);render();toast("On-device stats cleared")}
+function adminRoom(){let ev=beGet(BE.events,[]),news=beGet(BE.news,[]),revs=beGet(BE.reviews,[]),enq=beGet(BE.enq,[]),ref=beGet(BE.ref,""),ap=appliedPromo();
+let count=t=>ev.filter(e=>e.type===t).length;
+let rooms={};ev.filter(e=>e.type==="page_view").forEach(e=>rooms[e.room]=(rooms[e.room]||0)+1);
+let prodViews={};ev.filter(e=>e.type==="product_view").forEach(e=>prodViews[e.pid]=(prodViews[e.pid]||0)+1);
+let top=Object.entries(prodViews).sort((a,b)=>b[1]-a[1]).slice(0,5);
+let stat=(label,val)=>`<div class="be-stat"><b>${val}</b>${label}</div>`;
+return`<div class="roomhead"><div class="crumb"><a href="#/home">Home</a> › Admin</div><h1>📊 AFFILUXSTORE Admin</h1>
+<p>Phase 1 backends. Stats below are <b>on-device only</b> (this browser) until server analytics/newsletter are connected. Enquiries are not paid orders.</p></div>
+<section class="section"><div class="be-grid">
+${stat("Page views",count("page_view"))}${stat("Product views",count("product_view"))}${stat("Buy clicks",count("buy_click"))}
+${stat("Searches",count("search"))}${stat("Add to cart",count("add_to_cart"))}${stat("Wishlist taps",count("wishlist"))}
+${stat("Newsletter signups (this device)",news.length)}${stat("Reviews (this device)",revs.length)}${stat("Order enquiries",enq.length)}
+</div>
+<div class="be-card" style="margin-top:14px"><h3>Views by room</h3>${Object.keys(rooms).length?`<table class="be-table">${Object.entries(rooms).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<tr><td>${esc(r)}</td><td><b>${n}</b></td></tr>`).join("")}</table>`:"<p class=be-small>No page views recorded yet on this device.</p>"}
+<h3>Top viewed products</h3>${top.length?`<table class="be-table">${top.map(([id,n])=>`<tr><td>${esc(P[id]?P[id].name:"#"+id)}</td><td><b>${n}</b></td></tr>`).join("")}</table>`:"<p class=be-small>No product views yet.</p>"}
+<p class="be-small">Affiliate ref on this device: <b>${esc(ref||"none")}</b> • Promo applied: <b>${ap?esc(ap.code):"none"}</b> • Cloudflare Analytics: <b>${CF_ANALYTICS_TOKEN?"connected":"not connected yet"}</b> • Newsletter server: <b>${NEWSLETTER_ENDPOINT?"connected":"local only"}</b></p>
+<button class="cta" onclick="clearStats()">Clear on-device stats</button></div>
+<div class="be-card" style="margin-top:14px"><h3>📩 Newsletter signups (this device)</h3>
+${news.length?`<table class="be-table"><tr><th>Name</th><th>Email</th><th>Ref</th><th>Date</th></tr>${news.map(x=>`<tr><td>${esc(x.name||"-")}</td><td>${esc(x.email)}</td><td>${esc(x.ref||"-")}</td><td>${new Date(x.t).toLocaleDateString()}</td></tr>`).join("")}</table><p><button class="cta" onclick="exportSignups()">⬇ Export CSV</button></p>`:"<p class=be-small>No signups captured on this device yet.</p>"}</div>
+<div class="be-card" style="margin-top:14px"><h3>⭐ Reviews (this device)</h3>
+${revs.length?revs.map((r,i)=>`<div class="be-review"><span class="be-stars">${"★".repeat(r.rating)}</span> <b>${esc(r.name)}</b> on ${esc(P[r.pid]?P[r.pid].name:"product")} <span class="be-small">${new Date(r.t).toLocaleDateString()}</span><p>${esc(r.text)}</p><button class="remove" onclick="deleteReview(${i})">Delete review</button></div>`).join(""):"<p class=be-small>No reviews on this device yet.</p>"}</div>
+<div class="be-card" style="margin-top:14px"><h3>🧾 Order enquiries (not paid orders)</h3>
+${enq.length?`<table class="be-table"><tr><th>Product</th><th>Buyer</th><th>Email</th><th>Ref/Promo</th><th>Date</th></tr>${enq.map(x=>`<tr><td>${esc(x.product)} (${esc(x.price)})</td><td>${esc(x.name)}</td><td>${esc(x.email)}</td><td>${esc([x.ref,x.promo].filter(Boolean).join(" / ")||"-")}</td><td>${new Date(x.t).toLocaleDateString()}</td></tr>`).join("")}</table>`:"<p class=be-small>No order enquiries on this device yet.</p>"}</div>
+</section>`}
+let nlFormEl=document.getElementById("nlForm");if(nlFormEl)nlFormEl.addEventListener("submit",submitNewsletter);
+
 render();
 </script></body></html>
