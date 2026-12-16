@@ -147,6 +147,19 @@ header{box-shadow:0 2px 18px #22d3ee33,0 6px 28px #a78bfa22}
 .be-note{background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:12px;color:#7c2d12}
 .be-stars{color:#f59e0b;font-size:18px;letter-spacing:2px}.be-review{border-bottom:1px solid #e2e8f0;padding:10px 0}
 .be-small{color:#64748b;font-size:13px}
+
+/* Product-page clarity (original AFFILUXSTORE design) */
+.benefit{font-size:16px;line-height:1.5;font-weight:700;color:#0f5132;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:11px 13px;margin:10px 0}
+.price-note{font-size:13.5px;color:#475569;line-height:1.5;margin:-4px 0 10px}
+.price-note b{color:#0b1f4d}
+.delivery-note{font-size:14px;line-height:1.55;border-radius:10px;padding:11px 13px;margin:12px 0}
+.delivery-note.digital{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a5f}
+.delivery-note.physical{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}
+.wa-help{background:#128c4b!important;color:#fff!important;font-weight:900;box-shadow:0 4px 14px #128c4b44}
+.wa-help:hover{filter:brightness(1.07)}
+.related-intro{padding:0 16px 4px;color:#475569;font-size:14px;line-height:1.55;margin:0}
+.buybox .price-note{margin-top:4px}
+@media(max-width:720px){.benefit{font-size:15px}.detail h1{font-size:24px}.bigprice{font-size:30px}}
 </style></head><body>
 <div class="promo" aria-label="Store offers"><div class="promo-track"><span>🔥 Flash Sales daily</span><span>📚 Digital books from <b>$4</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; electronics</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span><span>🔥 Flash Sales daily</span><span>📚 Digital books from <b>$4</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; electronics</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span></div></div>
 <header><div class="hrow">
@@ -195,7 +208,7 @@ function card(p,flash=false){let w=wish.includes(p.id);return`<article class="ca
 <span class="tag ${flash?"sale":""}">${flash?"⚡ FLASH":p.room==="books"?"INSTANT DOWNLOAD":"JUMIA"}</span>
 <button class="heart ${w?"on":""}" aria-label="Wishlist" onclick="toggleWish(${p.id})">${w?"♥":"♡"}</button></div>
 <div class="cbody"><a href="#/product/${p.id}"><h3>${esc(p.name)}</h3></a><div class="cat">${esc(p.seller)}</div>
-<div class="stars">★★★★★ <span>${p.desc?"300 PNG slides + guide":p.room==="books"?"PDF + EPUB":"See Jumia reviews"}</span></div>
+<div class="cat">${p.desc?"300 PNG slides + guide • Instant download":p.room==="books"?"PDF + EPUB • Instant download":"See price & delivery on Jumia"}</div>
 <div class="price ${p.num?"":"jumia"}">${esc(p.price)}</div>
 <div class="actions"><button class="add" onclick="addCart(${p.id})">Add to Cart</button><a class="buy" target="_blank" rel="noopener" href="${esc(p.url)}">${p.room==="books"?"Buy on Selar":"Buy on Jumia"}</a></div></div></article>`}
 function section(title,items,link,flash=false){return`<section class="section"><div class="shead ${flash?"flashhead":""}"><h2>${title}</h2>${flash?'<span class="count" id="countdown">--:--:--</span>':""}<span class="sp"></span>${link?`<a href="${link}">See All ›</a>`:""}</div><div class="grid">${items.map(p=>card(p,flash)).join("")}</div></section>`}
@@ -240,7 +253,7 @@ el.addEventListener("mouseenter",()=>clearInterval(adTimer));el.addEventListener
 function trendingItems(){let b=P.filter(p=>p.room==="books");let ph=P.filter(p=>p.room==="phones");let g=P.filter(p=>p.room==="gadgets");return [b[10],b[6],b[7],ph[0],b[8],g[0],b[9],b[0]].filter(Boolean)}
 function trendStrip(){return`<section class="trendstrip"><h2>🔥 Trending Now on AFFILUXSTORE</h2><div class="trendrow">${trendingItems().map((p,i)=>`<a class="trendcard ${p.room==="books"?"book":""}" href="#/product/${p.id}"><span class="rank">#${i+1} Trending</span><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.name)}"><b>${esc(p.name)}</b><small>${esc(p.price)}</small></a>`).join("")}</div></section>`}
 function loveSection(){let cards=[["Instant download, no waiting","Pay securely on Selar and get your PDF + EPUB straight away — read on your phone, tablet or computer."],["Original books by Anthony","Every digital book here is created by Anthony Olanusi, with practical steps you can actually use."],["Phones & gadgets with choice","Browse Samsung phones and gadgets here, then see live price, delivery and seller details on Jumia before you pay."],["Help when you need it","Questions before you buy? Message on WhatsApp and get a real reply from the store owner."]];
-return`<section class="section love"><div class="shead"><h2>❤️ Why Shoppers Love AFFILUXSTORE</h2></div><div class="lovegrid">${cards.map(c=>`<article class="lovecard"><div class="stars">★★★★★</div><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("")}</div></section>`}
+return`<section class="section love"><div class="shead"><h2>❤️ Why Shoppers Love AFFILUXSTORE</h2></div><div class="lovegrid">${cards.map(c=>`<article class="lovecard"><div class="stars">♥</div><h3>${c[0]}</h3><p>${c[1]}</p></article>`).join("")}</div></section>`}
 function movingBanner(){return`<section class="movingbanner"><div class="kicker">⚡ Today at AFFILUXSTORE</div><h2>Books from $4 • Phones • Gadgets • One store</h2><p>Start with a digital book you can download instantly, or explore Samsung phones and gadgets with secure Jumia checkout.</p><a class="cta" href="#/flash">Shop Flash Sales</a> <a class="cta alt" href="#/books">Browse Books</a></section>`}
 function flashBanner(){return`<section class="movingbanner"><div class="kicker">⚡ Flash Sales — today only</div><h2>Digital book deals from $4</h2><p>Prices shown are the real Selar prices. The countdown below resets at midnight.</p><div class="bigcount" aria-label="Flash sale countdown"><div><b id="cdH">--</b><small>Hours</small></div><div><b id="cdM">--</b><small>Minutes</small></div><div><b id="cdS">--</b><small>Seconds</small></div></div><a class="cta" href="#/books">See All Books</a></section>`}
 let popTimer=null,popIdx=0,popClosed=false;
@@ -264,24 +277,61 @@ ${section("🎧 Gadgets & Electronics",gad.slice(0,12),"#/gadgets")}
 ${movingBanner()}
 ${loveSection()}
 ${recent.length?section("🕘 Recently Viewed",recent.map(id=>P[id]).filter(Boolean).slice(0,6),""):""}`}
+
+function benefitFor(p){let n=p.name.toLowerCase();
+if(n.includes("fashion vendor"))return "Post fashion carousels that sell: 300 editable PNG slides you can upload to free Canva, plus captions and hooks — no design skill needed.";
+if(n.includes("illumination"))return "Spot home electrical dangers early and know what is safe to touch — and when to call a professional electrician.";
+if(n.includes("magical colouring"))return "Calm, screen-free colouring fun that keeps children happily busy at home or on the go.";
+if(n.includes("funny animals"))return "Funny animal activities that build early learning skills while children laugh and play.";
+if(n.includes("bible story"))return "All 66 Bible books retold simply for children, so families can enjoy the whole story together.";
+if(n.includes("ai command codes"))return "Copy-ready AI commands that help you get useful answers faster, even if you are new to AI.";
+if(n.includes("50 social media"))return "50 ready social-media templates with Meta design details, so your posts look professional in minutes.";
+if(n.includes("phone to first sale"))return "A step-by-step playbook to create and sell your first digital product using only your phone.";
+if(n.includes("2027 planner"))return "Plan your whole 2027 in one place: goals, budget, habits and a monthly calendar for everyone.";
+if(n.includes("ai slash commands"))return "Ready slash-command prompts for pictures and videos — type, generate, and create content faster.";
+if(n.includes("ai video adverts"))return "Slash commands, scripts and captions to make video adverts for your small business with AI.";
+if(p.room==="phones")return "A Samsung phone for everyday calls, photos, apps and business — check the live price and seller on Jumia before you pay.";
+if(p.cat==="Electronics")return "A useful gadget for home, work or play — check the live price, delivery and seller on Jumia before you pay.";
+return "A practical pick from AFFILUXSTORE — check the live price, delivery and seller on Jumia before you pay."}
+function deliveryFor(p){return p.room==="books"
+?`<div class="delivery-note digital"><b>⚡ Instant download:</b> pay securely on Selar and your files are delivered via Selar after checkout (this product is also listed on Gumroad). No shipping and no waiting — open it on your phone, tablet or computer.</div>`
+:`<div class="delivery-note physical"><b>📦 Physical item via Jumia:</b> this is not an instant download. Tap Buy on Jumia to see the current price, delivery fee, delivery time and seller details before you pay.</div>`}
+function relatedFor(p){let books=P.filter(x=>x.room==="books");let byName=frag=>books.find(x=>x.name.toLowerCase().includes(frag));
+let pick=[];let add=x=>{if(x&&x.id!==p.id&&!pick.includes(x))pick.push(x)};
+if(p.room==="books"){let n=p.name.toLowerCase();let plan=[];
+if(n.includes("fashion vendor"))plan=["50 social media","2027 planner","phone to first sale","ai video adverts","ai slash commands"];
+else if(n.includes("50 social media"))plan=["fashion vendor","2027 planner","phone to first sale","ai video adverts"];
+else if(n.includes("2027 planner"))plan=["phone to first sale","50 social media","fashion vendor","ai command codes"];
+else if(n.includes("magical colouring")||n.includes("funny animals")||n.includes("bible story"))plan=["magical colouring","funny animals","bible story"];
+else if(n.includes("ai command codes"))plan=["ai slash commands","ai video adverts","phone to first sale"];
+else if(n.includes("ai slash commands"))plan=["ai video adverts","ai command codes","50 social media"];
+else if(n.includes("ai video adverts"))plan=["ai slash commands","50 social media","fashion vendor","phone to first sale"];
+else if(n.includes("phone to first sale"))plan=["2027 planner","50 social media","fashion vendor","ai command codes"];
+else plan=["2027 planner","phone to first sale","ai command codes"];
+plan.forEach(f=>add(byName(f)));return pick.slice(0,6)}
+if(p.room==="phones"){["Power Banks","Wireless Earbuds","Fast Chargers","Smart Watches"].forEach(f=>add(P.find(x=>x.name.includes(f))));P.filter(x=>x.room==="phones"&&x.id!==p.id).slice(0,2).forEach(add);return pick.slice(0,6)}
+P.filter(x=>x.room==="gadgets"&&x.id!==p.id).slice(0,4).forEach(add);P.filter(x=>x.room==="phones").slice(0,2).forEach(add);return pick.slice(0,6)}
+function relatedSection(p,rel){if(!rel.length)return "";
+let why=p.room==="books"?"These pair well with what you are viewing. Prices are shown on each card — tap a product to see its details, or buy it on Selar.":p.room==="phones"?"Useful accessories and other phones shoppers often need with a phone like this. Prices and delivery are shown on Jumia.":"More gadgets and phones that go well with this item. Prices and delivery are shown on Jumia.";
+return`<section class="section"><div class="shead"><h2>You may also need</h2><span class="sp"></span><a href="#/${p.room}">See All ›</a></div><p class="related-intro">${why}</p><div class="grid">${rel.map(x=>card(x)).join("")}</div></section>`}
 function detail(id){let p=P[id];if(!p)return`<div class="empty panel"><h2>Product not found</h2><a class="cta" href="#/home">Go Home</a></div>`;
 recent=[id,...recent.filter(x=>x!==id)].slice(0,12);localStorage.setItem("affilux_recent",JSON.stringify(recent));
-let rel=P.filter(x=>x.room===p.room&&x.id!==id).slice(0,6);let w=wish.includes(id);
+let rel=relatedFor(p);let w=wish.includes(id);
 return`<div class="crumb" style="margin:4px 2px 12px"><a href="#/home">Home</a> › <a href="#/${p.room}">${p.cat}</a> › ${esc(p.name)}</div>
 <div class="detail"><div class="panel"><img class="main" src="${esc(p.img)}" alt="${esc(p.name)}"></div>
 <div class="panel"><span class="tag" style="position:static">${p.room==="books"?"INSTANT DOWNLOAD":"BUY ON JUMIA"}</span><h1>${esc(p.name)}</h1>
-<div class="stars">★★★★★ <span>${esc(p.seller)}</span></div><div class="bigprice">${esc(p.price)}</div>
+<div class="cat">Sold by ${esc(p.seller)}</div><p class="benefit">✓ ${esc(benefitFor(p))}</p><div class="bigprice">${esc(p.price)}</div><p class="price-note">${p.room==="books"?`<b>Price: ${esc(p.price)}</b> — one-time payment on Selar. Use promo code <b>AFFILUX10</b> for 10% off at Selar checkout (Selar only).`:`<b>Price: see current price on Jumia</b> — the final price, delivery fee and seller are shown on Jumia before you pay.`}</p>${deliveryFor(p)}
 <p>${p.desc?esc(p.desc):p.room==="books"?"Digital book by Anthony Olanusi. Pay securely on Selar and download instantly as PDF + EPUB. Read on your phone, tablet or computer.":"Phone/gadget listing via Jumia. Tap Buy on Jumia to see the current price, delivery options and seller details before you pay."}</p>
 <div class="note">${p.desc?"✅ Instant download after Selar payment<br>✅ 300 PNG slides + 148-page guide + captions<br>✅ AFFILUX10: 10% off at Selar checkout (Selar only)":p.room==="books"?"✅ Instant download after Selar payment<br>✅ PDF + EPUB included":"✅ Current price shown on Jumia<br>✅ Delivery &amp; returns handled by Jumia seller"}</div>
 <table class="spec"><tr><td>Category</td><td>${esc(p.cat)}</td></tr><tr><td>Seller</td><td>${esc(p.seller)}</td></tr><tr><td>Checkout</td><td>${p.room==="books"?"Selar":"Jumia"}</td></tr><tr><td>Support</td><td>WhatsApp 07047960619</td></tr></table></div>
-<aside class="panel buybox"><h3>Buy this item</h3><div class="price" style="font-size:24px">${esc(p.price)}</div>
+<aside class="panel buybox"><h3>Buy this item</h3><div class="price" style="font-size:26px">${esc(p.price)}</div><p class="price-note">${p.room==="books"?`One-time payment • <b>Instant download</b> delivered via Selar after checkout`:`Final price and delivery shown on Jumia before payment`}</p>
 <p class="cat">Quantity</p><span class="qty"><button onclick="let e=document.getElementById('dq');e.textContent=Math.max(1,+e.textContent-1)">−</button><b id="dq">1</b><button onclick="let e=document.getElementById('dq');e.textContent=+e.textContent+1">+</button></span>
 <button class="add wide" onclick="addCart(${id},+document.getElementById('dq').textContent)">🛒 Add to Cart</button>
 <a class="buy wide" style="display:block" target="_blank" rel="noopener" href="${esc(p.url)}">${p.room==="books"?"Buy Now on Selar":"Buy Now on Jumia"}</a>
 <button class="add wide" onclick="toggleWish(${id})">${w?"♥ Saved in Wishlist":"♡ Add to Wishlist"}</button>
-<a class="add wide" style="display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/2347047960619?text=${encodeURIComponent("Hello Anthony, I need help with "+p.name+" ("+p.price+") on AFFILUXSTORE")}">💬 Ask on WhatsApp</a>
+<a class="add wide wa-help" style="display:block;text-align:center" target="_blank" rel="noopener" href="https://wa.me/2347047960619?text=${encodeURIComponent("Hello Anthony, I need help with "+p.name+" ("+p.price+") on AFFILUXSTORE")}">💬 WhatsApp help — ask Anthony</a>
 <p class="cat">Share: <button class="remove" style="color:#c25705" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Product link copied')">Copy product link</button></p></aside></div>
-${reviewsSection(id)}${orderHelpSection(p)}${section("You may also like",rel,"#/"+p.room)}`}
+${reviewsSection(id)}${orderHelpSection(p)}${relatedSection(p,rel)}`}
 function cartRoom(){let ids=Object.keys(cart);if(!ids.length)return`<div class="empty panel"><div class="ic">🛒</div><h2>Your cart is empty</h2><p>Add books, phones or gadgets and they will appear here.</p><a class="cta" href="#/flash">Shop Flash Sales</a></div>`;
 let total=0,rows=ids.map(id=>{let p=P[id],q=cart[id];if(p.num)total+=p.num*q;return`<div class="cartrow"><a href="#/product/${id}"><img src="${esc(p.img)}"></a>
 <div><a href="#/product/${id}"><b>${esc(p.name)}</b></a><div class="cat">${esc(p.seller)}</div><div class="price">${esc(p.price)}</div>
