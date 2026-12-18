@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AFFILUXSTORE — Shop Smart. Discover More.</title>
 <meta name="p:domain_verify" content="affb2882187b35e61d2dbdd7c426e6be"/>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b1f4d">
@@ -203,7 +203,81 @@ body{overflow-x:hidden}
 .howto{background:#fff;border:1px solid #e5eaf2;border-radius:14px;padding:16px;margin:14px 0}.howto ol{margin:8px 0;padding-left:20px;color:#475569}.howto li{margin:6px 0}
 .recentsearches{padding:10px 12px;font-size:13px;color:#64748b}.recentsearches a{display:inline-block;background:#eef2f7;border-radius:99px;padding:5px 10px;margin:3px;color:#0b1f4d;font-weight:700}
 .summary .total{font-size:18px;font-weight:950;color:#0b1f4d}
-</style></head><body>
+</style>
+<style id="premium-app">
+/* ===== Premium app layer 2026-12-18 (Anthony approved, free/safe) =====
+   App-shell feel only: glass header/bottom nav, skeleton shimmer, motion,
+   tap feedback, focus states, trust-flow polish. Prices, Selar links,
+   AFFILUX10, Zoomer, owner stats, newsletter, 4s carousel unchanged.
+   No fake reviews, stars, sales or countdowns. */
+:root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+--ink:#0b1f4d;--accent:#f2760a;--glass:rgba(255,255,255,.88);--ring:#f2760a}
+html{-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#e8edf6 0,#eef1f5 220px)}
+::selection{background:#f2760a;color:#fff}
+/* sticky glass header */
+header{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+box-shadow:0 1px 0 #0b1f4d14,0 10px 30px #0b1f4d14;padding-top:var(--safe-t)}
+.logo{text-shadow:0 1px 0 #fff}
+.search input{border-radius:999px 0 0 999px;background:#fff}
+.search>button{border-radius:0 999px 999px 0}
+.search>button:active,.install button:active{transform:scale(.97)}
+/* trust-flow strip: honest buying flow, no invented proof */
+.trustflow{background:linear-gradient(90deg,#0b1f4d,#1450a0 55%,#7c3aed);color:#fff;font-size:12.5px;font-weight:700}
+.trustflow div{max-width:1240px;margin:auto;padding:7px 14px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;text-align:center}
+.trustflow b{color:#ffd166}
+@media(max-width:760px){.trustflow{font-size:11.5px}.trustflow div{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;text-align:left;padding:7px 14px}}
+/* cards: lift, image zoom, skeleton shimmer while pictures load */
+.card,.panel,.section,.tile,.trustbar .t{border-radius:16px}
+.card{transition:transform .22s ease,box-shadow .22s ease;box-shadow:0 2px 10px #0b1f4d12}
+@media(hover:hover){.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #0b1f4d24}
+.card:hover .ph img{transform:scale(1.05)}}
+.card:active{transform:scale(.985)}
+.card .ph{position:relative;background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:affShimmer 1.4s linear infinite}
+.card .ph img{transition:transform .35s ease,opacity .35s ease}
+@keyframes affShimmer{to{background-position:-200% 0}}
+/* first-paint skeleton cards (replaced by real render) */
+.skelgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:6px 0}
+.skel{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 10px #0b1f4d12}
+.skel i{display:block;border-radius:10px;background:linear-gradient(100deg,#e2e8f0 40%,#f8fafc 50%,#e2e8f0 60%);background-size:200% 100%;animation:affShimmer 1.4s linear infinite}
+.skel .a{height:150px}.skel .b{height:14px;margin-top:12px}.skel .c{height:14px;width:55%;margin-top:8px}
+/* page + section entrance motion */
+@keyframes affPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.page-in>*{animation:affPageIn .32s ease both}
+#app.page-in>*:nth-child(2){animation-delay:.04s}#app.page-in>*:nth-child(3){animation-delay:.08s}
+#app.page-in>*:nth-child(n+4){animation-delay:.12s}
+/* glass bottom nav, active pill, safe-area */
+.bottomnav{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+border-top:1px solid #0b1f4d1a;padding-bottom:var(--safe-b)}
+.bottomnav a{border-radius:14px;margin:5px 4px calc(5px);padding:6px 2px 5px;transition:background .2s,color .2s,transform .15s}
+.bottomnav a:active{transform:scale(.93)}
+.bottomnav a.on{background:linear-gradient(135deg,#fff3e8,#ffe4cc);color:#c25705;box-shadow:inset 0 0 0 1px #f2760a55}
+.bottomnav a.on .ic{transform:translateY(-1px) scale(1.12)}
+.bottomnav .ic{transition:transform .2s}
+/* sticky buy + Zoomer clear the bottom nav and home indicator */
+.stickybuy{bottom:calc(58px + var(--safe-b));background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+@media(max-width:760px){
+ body{padding-bottom:calc(132px + var(--safe-b))}
+ #zoomerBtn{bottom:calc(78px + var(--safe-b))!important}
+ #zoomerPanel{bottom:calc(142px + var(--safe-b))!important}
+ .toast{bottom:calc(150px + var(--safe-b))}}
+/* install banner polish */
+.install{border-radius:16px;box-shadow:0 10px 26px #f2760a26}
+.install button{border-radius:999px;transition:transform .15s,filter .15s}
+.install button:hover{filter:brightness(1.06)}
+/* tap feedback everywhere */
+a,button{transition:transform .15s ease}
+button:active,.tile:active,.shopcat:active,.catbar a:active{transform:scale(.96)}
+/* clear keyboard focus */
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:8px}
+.search input:focus-visible{outline-offset:0}
+/* respect reduced motion: no shimmer, lift or page slide */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ html{scroll-behavior:auto}.card:hover,.card:active,button:active{transform:none}}
+</style>
+</head><body>
 <div class="promo" aria-label="Store offers"><div class="promo-track"><span>⚡ Book Deals — AFFILUX10 on Selar</span><span>📚 Masterclass books from <b>$12</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; more on Jumia</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span><span>⚡ Book Deals — AFFILUX10 on Selar</span><span>📚 Masterclass books from <b>$12</b></span><span>📱 Samsung phones on Jumia</span><span>🎧 Gadgets &amp; more on Jumia</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span><span>💬 WhatsApp help available</span></div></div>
 <header><div class="hrow">
 <a class="logo" href="#/home">AFFILUX<span>STORE</span></a>
@@ -215,7 +289,8 @@ body{overflow-x:hidden}
 </div></div>
 <div class="deliverbar"><div><span>⚡ <b>Digital books:</b> instant download after Selar checkout</span><span>📱 <b>Phones/gadgets:</b> delivery shown on Jumia</span><span>🛡️ Secure checkout on Selar &amp; Jumia</span></div></div>
 <div class="catbar"><nav id="catnav"></nav></div></header>
-<main class="wrap"><div class="install" id="install"><span>📲 <b>Install AFFILUXSTORE</b> on your phone for faster shopping.</span><span style="flex:1"></span><button id="installBtn">Install App</button><button id="installLater" style="background:#e2e8f0;color:#1d2736">Later</button></div><div id="app"></div></main>
+<div class="trustflow" aria-label="How buying works"><div><span>🔒 Secure checkout on <b>Selar</b></span><span>⚡ <b>Instant download</b> after payment</span><span>🏷️ <b>AFFILUX10</b> = 10% off on Selar</span><span>✅ No fake reviews — honest store</span></div></div>
+<main class="wrap"><div class="install" id="install"><span>📲 <b>Install AFFILUXSTORE</b> on your phone for faster shopping.</span><span style="flex:1"></span><button id="installBtn">Install App</button><button id="installLater" style="background:#e2e8f0;color:#1d2736">Later</button></div><div id="app"><div class="skelgrid" aria-hidden="true"><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div><div class="skel"><i class="a"></i><i class="b"></i><i class="c"></i></div></div></div></main>
 
 <section class="be-band" aria-label="Newsletter signup"><h2>📩 Join AFFILUXSTORE Updates</h2>
 <p>Get new book releases, book-deal alerts and phone/gadget deals. No spam.</p>
@@ -271,8 +346,8 @@ function toast(m){let t=$("#toast");t.textContent=m;t.classList.add("show");setT
 function addCart(id,q=1){if(q>0)track("add_to_cart",{pid:id});if(q>0)cart[id]=1;else delete cart[id];save();toast(q>0?"Saved to your list 🔖":"Saved list updated");if(route().room==="cart")render()}
 function toggleWish(id){track("wishlist",{pid:id});wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();toast(wish.includes(id)?"Saved to wishlist ♡":"Removed from wishlist");render()}
 function route(){let h=location.hash.replace(/^#\/?/,"")||"home";let[a,b]=h.split("/");return{room:a||"home",arg:decodeURIComponent(b||"")}}
-function nav(){let r=route().room;catnav.innerHTML=ROOMS.map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}">${x[1]} ${x[2]}</a>`).join("");
-bottomnav.innerHTML=[ROOMS[0],ROOMS[1],ROOMS[4],ROOMS[6],ROOMS[7]].map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}"><span class="ic">${x[1]}</span>${x[2].replace("Book Deals","Deals").replace("Saved Items","Saved")}</a>`).join("")}
+function nav(){let r=route().room;catnav.innerHTML=ROOMS.map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}"${r===x[0]?' aria-current="page"':""}>${x[1]} ${x[2]}</a>`).join("");
+bottomnav.innerHTML=[ROOMS[0],ROOMS[1],ROOMS[4],ROOMS[6],ROOMS[7]].map(x=>`<a href="#/${x[0]}" class="${r===x[0]?"on":""}"${r===x[0]?' aria-current="page"':""}><span class="ic">${x[1]}</span>${x[2].replace("Book Deals","Deals").replace("Saved Items","Saved")}</a>`).join("")}
 function card(p,flash=false){let w=wish.includes(p.id);return`<article class="card ${p.room==="books"?"book":""}">
 <div class="ph"><a href="#/product/${p.id}"><img loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(p.name)}${p.room==="books"?"":" (representative photo)"}"></a>
 <span class="tag ${flash?"sale":""}">${flash?"⚡ BOOK DEAL":p.room==="books"?"INSTANT DOWNLOAD":"JUMIA"}</span>
@@ -530,9 +605,9 @@ suggest.innerHTML=hits.map(p=>`<a href="#/product/${p.id}"><img loading="lazy" d
 suggest.style.display="block"};
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))suggest.style.display="none"});
 addEventListener("hashchange",()=>{let r=route();if(r.room!=="search"){state.q="";q.value="";suggest.style.display="none"}else q.value=r.arg;render()});
-let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;install.style.display="flex"});
+let deferred;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;let snoozed=0;try{snoozed=+localStorage.getItem("affilux_install_snooze")||0}catch(_){}let standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;if(!standalone&&Date.now()>snoozed)install.style.display="flex"});addEventListener("appinstalled",()=>{install.style.display="none";deferred=null});
 installBtn.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;install.style.display="none"}};
-installLater.onclick=()=>install.style.display="none";
+installLater.onclick=()=>{install.style.display="none";try{localStorage.setItem("affilux_install_snooze",String(Date.now()+7*864e5))}catch(_){}};
 
 /* Picture safety 2026-12-18: never show broken-image icon */
 (function(){var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500"><rect width="500" height="500" fill="#0b1f4d"/><text x="250" y="240" font-family="Arial" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">AFFILUXSTORE</text><text x="250" y="285" font-family="Arial" font-size="20" fill="#ffd166" text-anchor="middle">Picture loading</text></svg>');
@@ -1110,6 +1185,27 @@ form.addEventListener("submit",function(e){
     });
     chips.appendChild(b);
   }
+})();
+</script>
+
+<script>
+/* Premium app motion 2026-12-18: page entrance + picture fade-in.
+   Defensive: no-ops where APIs are missing; honours reduced motion. */
+(function(){
+ try{
+  var app=document.querySelector('#app');
+  var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(app&&!reduced&&typeof MutationObserver!=='undefined'){
+   var t;new MutationObserver(function(){
+    app.classList.remove('page-in');
+    if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(function(){app.classList.add('page-in')});
+    else app.classList.add('page-in');
+   }).observe(app,{childList:true});
+  }
+  document.addEventListener('load',function(e){
+   var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('img-loaded');
+  },true);
+ }catch(_){}
 })();
 </script>
 </body></html>
