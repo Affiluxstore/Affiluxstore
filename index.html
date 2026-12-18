@@ -230,11 +230,24 @@ let state={q:"",sort:"featured",max:"",seller:""};
    somewhere in name/category/seller/description/tag/keywords, any order. */
 const SYN={coloring:"colouring",color:"colour",colour:"coloring",ebook:"book digital download",ebooks:"book digital",kids:"children kids",children:"kids",phone:"samsung galaxy phone",phones:"samsung galaxy phone",planner:"planner calendar diary",powerbank:"power bank",charger:"charger charging cable",earbuds:"earbuds earphones headphones",tv:"tv television",tvs:"tv television",laptop:"laptop computer",fashion:"fashion vendor instagram clothes",ai:"ai prompt prompts",prompt:"ai prompts",prompts:"ai prompt",video:"video advert adverts",advert:"advert adverts ads",adverts:"advert ads",bible:"bible story kids",activity:"activity colouring kids",template:"templates social media",templates:"template social media",electrical:"electrical safety illumination wiring",sale:"sale sell selling"};
 function normWords(t){return String(t||"").toLowerCase().replace(/[^a-z0-9+]+/g," ").split(/\s+/).filter(Boolean)}
-function searchText(p){let base=[p.name,p.cat,p.seller,p.desc||"",p.tag||"",p.format||"",p.room==="books"?"digital book ebook download selar":p.room==="phones"?"samsung galaxy phone android jumia":"gadget jumia"].join(" ").toLowerCase();
+/* Phone aliases (Anthony approved 2026-12-18): short, spaced, compact and
+   "plus" forms for every listed phone, e.g. "Samsung S24", "S24", "S 24",
+   "s24 ultra", "Galaxy S24", "A16", "A 17", "S21", "S25 plus". */
+function phoneAliases(p){if(p.room!=="phones")return "";let model=p.name.toLowerCase().replace(/^samsung\s+/,"").replace(/^galaxy\s+/,"");
+  let compact=model.replace(/[^a-z0-9+]/g,""),spaced=model.replace(/([a-z])(\d)/g,"$1 $2").replace(/\+/g," plus"),plus=model.replace(/\+/g," plus");
+  return [model,compact,spaced,plus,"samsung "+model,"galaxy "+model,"samsung "+spaced,"galaxy "+spaced,"samsung"+compact,"galaxy"+compact].join(" ")}
+function normQuery(q){let toks=normWords(q),out=[];
+  for(let i=0;i<toks.length;i++){let t=toks[i];
+    if(/^[a-z]$/.test(t)&&i+1<toks.length&&/^\d/.test(toks[i+1])){out.push(t+toks[++i]);continue}
+    let brand=t.match(/^(samsung|galaxy)([a-z]\d.*)$/);if(brand){out.push(brand[1],brand[2]);continue}
+    let joined=t.match(/^([a-z]\d+)(ultra|plus|series|5g)$/);if(joined){out.push(joined[1],joined[2]==="plus"?"+":joined[2]);continue}
+    out.push(t)}
+  return out}
+function searchText(p){let base=[p.name,p.cat,p.seller,p.desc||"",p.tag||"",p.format||"",p.room==="books"?"digital book ebook download selar":p.room==="phones"?"samsung galaxy phone android jumia":"gadget jumia",phoneAliases(p)].join(" ").toLowerCase();
   if(p.name.toLowerCase().includes("colouring"))base+=" coloring color book kids children";
   if(p.name==="Power Banks")base+=" powerbank battery charging";
   return base}
-function matchesSearch(p,q){let toks=normWords(q);if(!toks.length)return true;let hay=" "+searchText(p)+" ";
+function matchesSearch(p,q){let toks=normQuery(q);if(!toks.length)return true;let hay=" "+searchText(p)+" ";
   return toks.every(t=>{if(hay.includes(t))return true;let syn=SYN[t];return syn?syn.split(" ").some(w=>hay.includes(w)):false})}
 function clearFilters(){state={q:"",sort:"featured",max:"",seller:""};render()}
 
