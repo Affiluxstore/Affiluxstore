@@ -1,7 +1,7 @@
 {
-  "name": "AFFILUXSTORE \u2014 Shop Smart. Discover More.",
+  "name": "AFFILUXSTORE — Shop Smart. Discover More.",
   "short_name": "AFFILUXSTORE",
-  "description": "Samsung phones, gadgets and 10 digital books by Anthony Olanusi. Secure checkout on Selar and Jumia.",
+  "description": "Samsung phones, gadgets and 12 premium digital books by Anthony Olanusi and Clara. Secure checkout on Selar and Jumia.",
   "id": "./index.html",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "Flash Sales",
+      "name": "Book Deals",
       "url": "./index.html#/flash",
       "icons": [
         {
