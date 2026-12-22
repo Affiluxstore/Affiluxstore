@@ -1256,4 +1256,105 @@ form.addEventListener("submit",function(e){
  }catch(_){}
 })();
 </script>
-<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73391315b1d64e548781805ba72673a0"}'></script><!-- Cloudflare Pages Analytics --></body></html>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73391315b1d64e548781805ba72673a0"}'></script><!-- Cloudflare Pages Analytics --><!-- AFFILUXSTORE Christmas music: original royalty-free jingle generated in-browser (WebAudio), tap-to-play only, no autoplay, no audio file. -->
+<style>
+#xmasMusicBtn{position:fixed;left:16px;bottom:20px;z-index:95;display:flex;align-items:center;gap:8px;border:1px solid #f2c14e88;cursor:pointer;background:linear-gradient(135deg,#0b3d2e,#14532d);color:#fff;font:800 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 30px #0b1f4d55}
+#xmasMusicBtn:hover{filter:brightness(1.15)}
+#xmasMusicBtn:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+#xmasMusicBtn .xnote{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f2c14e;color:#0b3d2e;font-size:15px}
+#xmasMusicBtn.playing .xnote{animation:xmasPulse 1s ease-in-out infinite}
+@keyframes xmasPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(max-width:720px){#xmasMusicBtn{left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#xmasMusicBtn.playing .xnote{animation:none}}
+</style>
+<button id="xmasMusicBtn" type="button" aria-pressed="false" aria-label="Play Christmas music"><span class="xnote" aria-hidden="true">&#9834;</span><span id="xmasMusicLabel">Christmas music</span></button>
+<script>
+/* Original festive jingle composed for AFFILUXSTORE; bell tones synthesised
+   with WebAudio, so there is no copyrighted recording or melody and no
+   extra download. Starts only when the visitor taps the button. */
+(function(){
+ var btn=document.getElementById("xmasMusicBtn"),label=document.getElementById("xmasMusicLabel");
+ if(!btn||!label)return;
+ var AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC){btn.style.display="none";return}
+ var ctx=null,master=null,timer=null,step=0,nextTime=0,playing=false;
+ var EIGHTH=0.24; /* ~125bpm */
+ var melody=[72,0,76,0,79,0,76,0, 77,0,81,0,79,0,76,0,
+             72,0,76,0,74,0,71,0, 72,0,0,0,67,0,71,0,
+             72,0,76,0,79,0,84,0, 81,0,79,0,77,0,76,0,
+             74,0,76,0,74,0,71,0, 72,0,0,0,0,0,67,0];
+ var bass=[48,53,48,55,48,53,55,48];
+ var chords=[[60,64,67],[65,69,72],[60,64,67],[62,65,71],[60,64,67],[65,69,72],[62,65,71],[60,64,67]];
+ function freq(m){return 440*Math.pow(2,(m-69)/12)}
+ function bell(m,t,vol){
+  var f=freq(m),parts=[[1,1,0.9],[2.76,0.28,0.38],[5.4,0.08,0.18]];
+  parts.forEach(function(p){
+   var o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="sine";o.frequency.value=f*p[0];
+   g.gain.setValueAtTime(0,t);
+   g.gain.linearRampToValueAtTime(vol*p[1],t+0.008);
+   g.gain.exponentialRampToValueAtTime(0.0001,t+p[2]);
+   o.connect(g);g.connect(master);o.start(t);o.stop(t+p[2]+0.05);
+  });
+ }
+ function soft(m,t,vol,dur,type){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"triangle";o.frequency.value=freq(m);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+0.05);
+ }
+ function tick(t,vol){
+  var len=Math.floor(ctx.sampleRate*0.05),buf=ctx.createBuffer(1,len,ctx.sampleRate),
+      d=buf.getChannelData(0),i,src=ctx.createBufferSource(),hp=ctx.createBiquadFilter(),g=ctx.createGain();
+  for(i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  src.buffer=buf;hp.type="highpass";hp.frequency.value=6500;
+  g.gain.value=vol;src.connect(hp);hp.connect(g);g.connect(master);src.start(t);
+ }
+ function scheduleStep(s,t){
+  var bar=Math.floor(s/8)%8,beat=s%8;
+  if(melody[s])bell(melody[s],t,0.5);
+  if(beat===0){soft(bass[bar],t,0.20,0.9);chords[bar].forEach(function(m){soft(m,t,0.045,1.7,"sine")})}
+  if(beat===4)soft(bass[bar]+7,t,0.10,0.6);
+  tick(t,beat%2?0.05:0.025);
+ }
+ function scheduler(){
+  while(nextTime<ctx.currentTime+0.35){
+   scheduleStep(step,nextTime);
+   nextTime+=EIGHTH;step=(step+1)%melody.length;
+  }
+ }
+ function setUI(){
+  btn.classList.toggle("playing",playing);
+  btn.setAttribute("aria-pressed",playing?"true":"false");
+  btn.setAttribute("aria-label",playing?"Stop Christmas music":"Play Christmas music");
+  label.textContent=playing?"Stop music":"Christmas music";
+ }
+ function stop(){
+  playing=false;
+  if(timer){clearInterval(timer);timer=null}
+  if(ctx)ctx.suspend();
+  setUI();
+ }
+ function start(){
+  if(!ctx){
+   ctx=new AC();
+   var comp=ctx.createDynamicsCompressor();
+   master=ctx.createGain();master.gain.value=0.16;
+   master.connect(comp);comp.connect(ctx.destination);
+  }
+  ctx.resume();
+  step=0;nextTime=ctx.currentTime+0.06;playing=true;
+  scheduler();timer=setInterval(scheduler,100);
+  setUI();
+ }
+ btn.addEventListener("click",function(){playing?stop():start()});
+ document.addEventListener("visibilitychange",function(){
+  if(!ctx||!playing)return;
+  if(document.hidden)ctx.suspend();else ctx.resume();
+ });
+})();
+</script>
+<!-- /AFFILUXSTORE Christmas music -->
+</body></html>
