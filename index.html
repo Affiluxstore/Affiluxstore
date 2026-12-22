@@ -1256,7 +1256,7 @@ form.addEventListener("submit",function(e){
  }catch(_){}
 })();
 </script>
-<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73391315b1d64e548781805ba72673a0"}'></script><!-- Cloudflare Pages Analytics --><!-- AFFILUXSTORE Christmas music: original royalty-free jingle generated in-browser (WebAudio), tap-to-play only, no autoplay, no audio file. -->
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73391315b1d64e548781805ba72673a0"}'></script><!-- Cloudflare Pages Analytics --><!-- AFFILUXSTORE Christmas music: original royalty-free jingle generated in-browser (WebAudio), autoplay attempted where the browser allows, first-tap fallback, no audio file. -->
 <style>
 #xmasMusicBtn{position:fixed;left:16px;bottom:20px;z-index:95;display:flex;align-items:center;gap:8px;border:1px solid #f2c14e88;cursor:pointer;background:linear-gradient(135deg,#0b3d2e,#14532d);color:#fff;font:800 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 10px 30px #0b1f4d55}
 #xmasMusicBtn:hover{filter:brightness(1.15)}
@@ -1271,13 +1271,13 @@ form.addEventListener("submit",function(e){
 <script>
 /* Original festive jingle composed for AFFILUXSTORE; bell tones synthesised
    with WebAudio, so there is no copyrighted recording or melody and no
-   extra download. Starts only when the visitor taps the button. */
+   extra download. Autoplay is attempted on load; where the browser blocks it, the first tap anywhere starts it. The button stops/mutes it. */
 (function(){
  var btn=document.getElementById("xmasMusicBtn"),label=document.getElementById("xmasMusicLabel");
  if(!btn||!label)return;
  var AC=window.AudioContext||window.webkitAudioContext;
  if(!AC){btn.style.display="none";return}
- var ctx=null,master=null,timer=null,step=0,nextTime=0,playing=false;
+ var ctx=null,master=null,timer=null,step=0,nextTime=0,playing=false,userStopped=false;
  var EIGHTH=0.24; /* ~125bpm */
  var melody=[72,0,76,0,79,0,76,0, 77,0,81,0,79,0,76,0,
              72,0,76,0,74,0,71,0, 72,0,0,0,67,0,71,0,
@@ -1326,10 +1326,11 @@ form.addEventListener("submit",function(e){
   }
  }
  function setUI(){
-  btn.classList.toggle("playing",playing);
+  var audible=playing&&ctx&&ctx.state==="running";
+  btn.classList.toggle("playing",!!audible);
   btn.setAttribute("aria-pressed",playing?"true":"false");
   btn.setAttribute("aria-label",playing?"Stop Christmas music":"Play Christmas music");
-  label.textContent=playing?"Stop music":"Christmas music";
+  label.textContent=audible?"Stop music":(playing?"Tap for music":"Christmas music");
  }
  function stop(){
   playing=false;
@@ -1338,18 +1339,38 @@ form.addEventListener("submit",function(e){
   setUI();
  }
  function start(){
+  if(playing){if(ctx&&ctx.state!=="running")ctx.resume().then(setUI,setUI);return}
   if(!ctx){
    ctx=new AC();
    var comp=ctx.createDynamicsCompressor();
    master=ctx.createGain();master.gain.value=0.16;
    master.connect(comp);comp.connect(ctx.destination);
+   ctx.addEventListener("statechange",setUI);
   }
-  ctx.resume();
+  /* gentle fade-in so autoplay never blasts */
+  master.gain.cancelScheduledValues(ctx.currentTime);
+  master.gain.setValueAtTime(0.0001,ctx.currentTime);
+  master.gain.exponentialRampToValueAtTime(0.16,ctx.currentTime+1.6);
+  ctx.resume().then(setUI,setUI);
   step=0;nextTime=ctx.currentTime+0.06;playing=true;
   scheduler();timer=setInterval(scheduler,100);
   setUI();
  }
- btn.addEventListener("click",function(){playing?stop():start()});
+ btn.addEventListener("click",function(){
+  if(playing){userStopped=true;stop()}
+  else{userStopped=false;start()}
+ });
+ /* Autoplay attempt: plays at once where the browser allows it (e.g. the
+    visitor has allowed sound for this site); otherwise the first tap or
+    key press anywhere starts it. Stopping with the button stays stopped. */
+ function firstGesture(e){
+  if(userStopped)return;
+  if(e.target&&e.target.closest&&e.target.closest("#xmasMusicBtn"))return;
+  start();
+ }
+ document.addEventListener("pointerdown",firstGesture);
+ document.addEventListener("keydown",firstGesture);
+ start();
  document.addEventListener("visibilitychange",function(){
   if(!ctx||!playing)return;
   if(document.hidden)ctx.suspend();else ctx.resume();
