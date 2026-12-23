@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Electrical safety tool illustration</title>
+  <desc id="desc">Original AFFILUXSTORE illustration of a non-contact voltage tester pen. Not a product photo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f4d"/>
+      <stop offset=".62" stop-color="#075985"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset=".55" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fde68a" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="650" cy="130" r="190" fill="#ffffff" opacity=".07"/>
+  <circle cx="120" cy="690" r="230" fill="#ffffff" opacity=".06"/>
+  <text x="64" y="104" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="3" fill="#ffb25e">AFFILUXSTORE</text>
+  <text x="64" y="168" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="900" fill="#ffffff">Electrical</text>
+  <text x="64" y="228" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="900" fill="#ffffff">Safety Tools</text>
+  <circle cx="585" cy="330" r="150" fill="url(#glow)"/>
+  <g transform="rotate(38 430 430)">
+    <rect x="360" y="250" width="140" height="390" rx="58" fill="url(#pen)" stroke="#78350f" stroke-width="8"/>
+    <path d="M360 318 Q430 282 500 318 L500 372 Q430 338 360 372 Z" fill="#111827"/>
+    <rect x="398" y="430" width="64" height="92" rx="18" fill="#111827"/>
+    <circle cx="430" cy="468" r="17" fill="#ef4444"/>
+    <circle cx="430" cy="500" r="9" fill="#22c55e"/>
+    <rect x="492" y="350" width="22" height="190" rx="11" fill="#111827"/>
+    <path d="M392 250 L430 168 L468 250 Z" fill="#111827"/>
+    <rect x="421" y="118" width="18" height="58" rx="9" fill="#e5e7eb"/>
+  </g>
+  <path d="M612 238 L548 368 L596 368 L522 512 L676 336 L622 336 L686 238 Z" fill="#facc15" stroke="#92400e" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="64" y="612" width="672" height="104" rx="22" fill="#ffffff" opacity=".96"/>
+  <text x="400" y="656" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0b1f4d">Non-contact voltage tester</text>
+  <text x="400" y="694" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#475569">50–1000V AC • Audible + flashing LED</text>
+  <text x="736" y="764" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#dbeafe">Illustration — not a product photo</text>
+</svg>
