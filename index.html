@@ -23,7 +23,7 @@ h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:14px 0 10px;letter-spa
 h2{font-size:clamp(24px,4vw,34px);margin:34px 0 6px;letter-spacing:-.5px}.sub{color:#b9c6e8;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:linear-gradient(180deg,#121d3d,#0c142c);border:1px solid #ffffff20;border-radius:22px;overflow:hidden;box-shadow:0 16px 36px #0006;transition:transform .18s,border-color .18s}
-.card:hover{transform:translateY(-4px);border-color:#f5b30188}.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.card:hover{transform:translateY(-4px);border-color:#f5b30188}.card img{width:100%;aspect-ratio:1;object-fit:contain;object-position:center;display:block;background:radial-gradient(120% 120% at 50% 0%,#fff,#e8ecf7);padding:10px;cursor:zoom-in}
 .card .in{padding:16px}.tag{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#ffd166}
 .card h3{margin:6px 0 6px;font-size:18px;line-height:1.25}.card p{margin:0;color:#b9c6e8;font-size:14px;min-height:42px}
 .price{margin:12px 0 4px;font-size:24px;font-weight:950}.price s{font-size:15px;color:#93a4c9;font-weight:700}.off{color:#7ee2a8;font-size:13px;font-weight:800;margin:0 0 12px}
@@ -35,6 +35,12 @@ h2{font-size:clamp(24px,4vw,34px);margin:34px 0 6px;letter-spacing:-.5px}.sub{co
 .guides a{background:linear-gradient(140deg,#13234d,#1d1140);border:1px solid #ffffff24;border-radius:20px;padding:20px}.guides b{display:block;font-size:17px;margin-bottom:6px}.guides span{color:#c7d2fe;font-size:14px}
 footer{margin-top:44px;padding-top:22px;border-top:1px solid #ffffff1e;color:#93a4c9;font-size:14px}
 .none{display:none;text-align:center;color:#b9c6e8;padding:28px}
+.pop{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,16,.82);backdrop-filter:blur(8px)}
+.pop.on{display:flex}.popbox{position:relative;width:min(520px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(180deg,#16224a,#0c142c);border:1px solid #ffffff33;border-radius:24px;padding:18px;box-shadow:0 30px 80px #000c}
+.popbox img{width:100%;max-height:58dvh;object-fit:contain;object-position:center;display:block;background:radial-gradient(120% 120% at 50% 0%,#fff,#e8ecf7);border-radius:16px;padding:10px}
+.popbox h3{margin:14px 0 6px;font-size:21px;line-height:1.25}.popbox .price{margin:8px 0 2px}
+.popclose{position:absolute;top:10px;right:10px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff44;background:#0b1220e6;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
+.pop .see{margin-top:4px}
 @media(max-width:640px){.hrow nav a:not(:last-child){display:none}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card h3{font-size:15px}.card p{display:none}.price{font-size:19px}.hero{padding:26px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -109,4 +115,21 @@ function render(){
 }
 cats.forEach(function(c){var b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=function(){cat=c;chips.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.textContent===c)});render()};chips.appendChild(b)});
 q.addEventListener('input',render);render();
+</script><div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle" hidden><div class="popbox"><button class="popclose" id="popClose" type="button" aria-label="Close">×</button><img id="popImg" alt=""><h3 id="popTitle"></h3><div class="price" id="popPrice"></div><p class="off">With AFFILUX10 on Selar only</p><a class="buy" id="popBuy" href="#">Buy on Selar</a><a class="see" id="popSee" href="#">See inside before you buy →</a></div></div><script>
+(function(){var pop=document.getElementById('pop'),img=document.getElementById('popImg'),last=null;
+function close(){pop.classList.remove('on');pop.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+document.getElementById('popClose').onclick=close;
+pop.addEventListener('click',function(e){if(e.target===pop)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+document.getElementById('grid').addEventListener('click',function(e){
+ var im=e.target.closest('.card img');if(!im)return;e.preventDefault();
+ var card=im.closest('.card'),buy=card.querySelector('.buy'),see=card.querySelector('.see'),price=card.querySelector('.price');
+ img.src=im.currentSrc||im.src;img.alt=im.alt;
+ document.getElementById('popTitle').textContent=card.querySelector('h3').textContent;
+ document.getElementById('popPrice').innerHTML=price?price.innerHTML:'';
+ document.getElementById('popBuy').href=buy?buy.href:'#';
+ document.getElementById('popSee').href=see?see.href:'#';
+ last=im;pop.hidden=false;pop.classList.add('on');document.body.style.overflow='hidden';
+ document.getElementById('popClose').focus();
+});})();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body></html>
